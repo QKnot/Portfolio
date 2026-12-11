@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Study of the Kayastha Community</title>
+<meta name="claude:search" content="An illustrated study essay on the Kayastha community of the Indian subcontinent: origins, the Chitragupta legend, regional groups, and a collapsible family tree. Covers surnames (titles), gotras and ghors (clan ranks) of the Bengali Kayastha. Looks like a clean serif Wikipedia-style article with a table and tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --ink: #333333; --muted: #8a8a8a; --rule: #e4e4e4;
+    --accent: #7a1f1f; --soft: #f6f6f4; --line: #bdbdbd; --sub: #555;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17181a; --ink: #dcdcdc; --muted: #8f8f8f; --rule: #2e2f32;
+      --accent: #e08b8b; --soft: #202225; --line: #4a4c50; --sub: #aaa;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17181a; --ink: #dcdcdc; --muted: #8f8f8f; --rule: #2e2f32;
+    --accent: #e08b8b; --soft: #202225; --line: #4a4c50; --sub: #aaa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+    font-size: 1.15rem; line-height: 1.75;
+  }
+  .bn, [lang="bn"] { font-family: "Noto Serif Bengali", "Kalpurush", "SolaimanLipi", "Noto Serif", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 4.5rem 1.5rem 5rem; }
+
+  h1 { font-weight: 400; font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.15; margin: 0 0 1.4rem; }
+  .byline { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+  .subtitle { font-style: italic; color: var(--sub); }
+  .date { font-style: italic; color: var(--muted); font-size: 1rem; margin: 0 0 2.8rem; }
+
+  p { text-align: justify; hyphens: auto; margin: 0 0 1.6rem; }
+  h2 { font-weight: 600; font-size: 1.55rem; line-height: 1.3; margin: 3rem 0 1rem; }
+  .quote {
+    margin: 2rem 0; padding: .4rem 0 .4rem 1.4rem;
+    border-left: 3px solid var(--accent);
+    font-style: italic; font-size: 1.2rem;
+  }
+  .quote .bn { font-style: normal; }
+
+  /* Family tree */
+  .tree-wrap { background: var(--soft); border: 1px solid var(--rule); border-radius: 6px; padding: 1.2rem 1.4rem 1.4rem; margin: 1.8rem 0 2rem; overflow-x: auto; }
+  .tools { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  .tools button { font: 500 .9rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 999px; padding: .5rem 1rem; cursor: pointer; }
+  .tools button:hover { border-color: var(--muted); }
+  .tools button:focus-visible, .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree ul { margin-left: .6rem; }
+  .tree li { position: relative; padding-left: 1.7rem; }
+  .tree > li { padding-left: 0; }
+  .tree li li::before { content: ""; position: absolute; left: 0; top: 0; height: 100%; border-left: 1px solid var(--line); }
+  .tree li li:last-child::before { height: 1.2rem; }
+  .tree li li::after { content: ""; position: absolute; left: 0; top: 1.2rem; width: 1.3rem; border-top: 1px solid var(--line); }
+  .tree li.closed > ul { display: none; }
+  .node { font: inherit; line-height: 1.5; color: var(--ink); background: none; border: 0; padding: .35rem 0; cursor: pointer; text-align: left; display: inline-flex; align-items: baseline; gap: .55rem; }
+  .sign::before { content: "\2212"; display: inline-block; width: 1.3rem; text-align: center; border: 1px solid var(--line); background: var(--bg); border-radius: 3px; font: .85rem/1.3 system-ui, sans-serif; color: var(--accent); }
+  li.closed > .node .sign::before { content: "+"; }
+  .root { font-weight: 600; font-size: 1.3rem; }
+  .trunk, .region { font-weight: 600; }
+  .group { font-weight: 400; }
+  .note { font-style: italic; font-weight: 400; color: var(--muted); font-size: .95rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; padding: .3rem 0; }
+  .chip { font-size: .95rem; line-height: 1.3; border: 1px solid var(--line); background: var(--bg); border-radius: 4px; padding: .35rem .65rem; white-space: nowrap; }
+  .chip small { color: var(--muted); font-size: .8rem; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 2rem; font-size: 1rem; }
+  caption { text-align: left; font-style: italic; color: var(--muted); padding-bottom: .5rem; }
+  th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+  .scroll { overflow-x: auto; }
+
+  .refs { font-size: 1rem; }
+  .refs li { margin-bottom: .6rem; }
+  footer { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .95rem; font-style: italic; }
+  @media (max-width: 560px) { body { font-size: 1.05rem; } p { text-align: left; } }
+</style>
+</head>
+<body>
+<main>
+  <article id="article">
+    <h1>A Study of the Kayastha Community</h1>
+
+    <div class="byline">
+      <span class="subtitle">Origins, Regions and Role in Society &nbsp;|&nbsp; <span lang="bn">কায়স্থ সমাজের একটি অধ্যয়ন</span></span>
+    </div>
+    <p class="date">December 11, 2026</p>
+
+    <div id="body">
+    <p>The Kayastha (<span lang="bn">কায়স্থ</span>) are a community of the Indian subcontinent traditionally associated with writing, record-keeping and administration. For more than a thousand years, Kayasthas served as scribes, accountants, revenue officials and ministers in royal courts, and later in Sultanate, Mughal and colonial offices. Because the community is spread across northern India, Bengal, Maharashtra and Odisha, with different customs in each region, it is better studied as a family of related groups than as one uniform body.</p>
+
+    <h2>The Name and the Legend of Chitragupta</h2>
+    <p>The word <em>Kayastha</em> is commonly explained as <em>kaya</em> (body) and <em>stha</em> (situated in). According to a well-known tradition in the Puranas, the community descends from Chitragupta (<span lang="bn">চিত্রগুপ্ত</span>), the divine record-keeper of Yama, who is said to have emerged from the body of Brahma and who writes down the deeds of every person. Many Kayastha families honour him through Chitragupta Puja, observed around Bhai Dooj (<span lang="bn">ভাইফোঁটা</span>), when pens, inkpots and account books are placed before his image.</p>
+    <p>Scholars treat this account as a religious origin story rather than a historical record. The word itself is also widely thought to have been a title for an office, “the one who sits in the office of the scribe”, before it hardened into the name of a social group.</p>
+
+    <div class="quote">The pen, not the sword or the plough, was the community’s instrument of power.</div>
+
+    <h2>What the Historical Record Shows</h2>
+    <p>The earliest firm evidence of the term appears in inscriptions and law texts of the early centuries CE. The Yajnavalkya Smriti discusses Kayasthas as officials, and its advice to rulers on keeping them honest shows how much authority they held over taxes and land records. In Bengal, copper-plate land grants of the Gupta period, such as those found at Damodarpur, mention a <em>prathama-kayastha</em>, the chief scribe, among the officials of a district council.</p>
+    <p>From the medieval period onward, Kayasthas adapted quickly to new ruling languages. Under the Sultanates and the Mughals many learned Persian and entered the revenue service, becoming <em>munshis</em> and <em>diwans</em>. Under the East India Company and the Crown, English education opened clerical and legal careers to them, and the community became prominent in law, journalism, teaching and the civil service.</p>
+
+    <h2>Three Terms: Title, Gotra and Ghor</h2>
+    <p>Three words recur in any account of Bengali Kayastha identity. The <em>title</em> (<span lang="bn">পদবি</span>, <em>padabi</em>) is the family surname, such as Ghosh or Dutta. The <em>gotra</em> (<span lang="bn">গোত্র</span>) is the line of descent traced to a legendary sage; it governs marriage, because a person does not marry within the same gotra. The <em>ghor</em> (<span lang="bn">ঘর</span>, “house”) is the rank or clan-house a family held in the genealogies: <em>kulin</em> at the top, then the <em>maulik</em> grades below it. Families recited their title, gotra and ghor together at weddings, and genealogists (<em>ghataks</em>) kept the records.</p>
+
+    <h2>Regional Groups: A Family Tree</h2>
+    <p>The tree below starts from the traditional ancestor and branches into the main regional groups, their titles, and, for Bengal, their gotras and ghors. Select any branch to fold or unfold it.</p>
+    <div class="tree-wrap">
+      <div class="tools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse regions</button></div>
+      <ul class="tree"><li><button class="node root" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">চিত্রগুপ্ত</span> (Chitragupta) <span class="note">traditional ancestor</span></span></button><ul><li><button class="node trunk" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">কায়স্থ সমাজ</span> (Kayastha Community)</span></button><ul>
+        <li><button class="node region" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">উত্তর ভারত</span> (Northern India)</span></button><ul><li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">চিত্রগুপ্তবংশী</span> (Chitraguptavanshi) <span class="note">twelve traditional sub-branches</span></span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">শ্রীবাস্তব</span> (Srivastava)</span><span class="chip"><span lang="bn">মাথুর</span> (Mathur)</span><span class="chip"><span lang="bn">সাক্সেনা</span> (Saxena)</span><span class="chip"><span lang="bn">নিগম</span> (Nigam)</span><span class="chip"><span lang="bn">ভাটনগর</span> (Bhatnagar)</span><span class="chip"><span lang="bn">গৌড়</span> (Gaur)</span><span class="chip"><span lang="bn">অম্বষ্ঠ</span> (Ambastha)</span><span class="chip"><span lang="bn">কুলশ্রেষ্ঠ</span> (Kulshreshtha)</span><span class="chip"><span lang="bn">সূর্যধ্বজ</span> (Suryadhwaj)</span><span class="chip"><span lang="bn">অস্থানা</span> (Asthana)</span><span class="chip"><span lang="bn">কর্ণ</span> (Karna)</span><span class="chip"><span lang="bn">বাল্মীকি</span> (Valmiki)</span></div></li></ul></li></ul></li>
+        <li><button class="node region" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">বাংলা</span> (Bengal)</span></button><ul>
+          <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">চারটি শাখা</span> (Four traditional branches)</span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">দক্ষিণ রাঢ়ী</span> (Dakshin Rarhi)</span><span class="chip"><span lang="bn">উত্তর রাঢ়ী</span> (Uttar Rarhi)</span><span class="chip"><span lang="bn">বঙ্গজ</span> (Bangaja)</span><span class="chip"><span lang="bn">বারেন্দ্র</span> (Barendra)</span></div></li></ul></li>
+          <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">পাঁচ কুলীন পরিবার</span> (Five original clans: title and gotra) <span class="note">by tradition, from Kannauj</span></span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">ঘোষ</span> (Ghosh) <small>· <span lang="bn">সৌকালীন</span> Soukalin</small></span><span class="chip"><span lang="bn">বসু</span> (Bose) <small>· <span lang="bn">গৌতম</span> Gautama</small></span><span class="chip"><span lang="bn">মিত্র</span> (Mitra) <small>· <span lang="bn">বিশ্বামিত্র</span> Viswamitra</small></span><span class="chip"><span lang="bn">গুহ</span> (Guha) <small>· <span lang="bn">কাশ্যপ</span> Kashyapa</small></span><span class="chip"><span lang="bn">দত্ত</span> (Dutta) <small>· <span lang="bn">মৌদ্গল্য</span> Maudgalya</small></span></div></li></ul></li>
+          <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">ঘর</span> (Ghor: clan-house ranks by branch)</span></button><ul>
+            <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">দক্ষিণ রাঢ়ী</span> (Dakshin Rarhi)</span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">কুলীন</span> (Kulin)</span><span class="chip"><span lang="bn">সিদ্ধ মৌলিক</span> (Siddha Maulik) <small>· 8 ghor</small></span><span class="chip"><span lang="bn">সাধ্য মৌলিক</span> (Sadhya Maulik) <small>· 72 ghor, “bahattare”</small></span></div></li></ul></li>
+            <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">বঙ্গজ</span> (Bangaja)</span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">কুলীন</span> (Kulin)</span><span class="chip"><span lang="bn">মধ্যলয়</span> (Madhyalaya) <small>· highest Maulik</small></span><span class="chip"><span lang="bn">মহাপাত্র</span> (Mahapatra) <small>· second</small></span><span class="chip"><span lang="bn">সাধারণ / অচল</span> (Sadharana / Achala) <small>· lowest</small></span></div></li></ul></li>
+            <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">উত্তর রাঢ়ী ও বারেন্দ্র</span> (Uttar Rarhi and Barendra)</span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">সিদ্ধ</span> (Siddha)</span><span class="chip"><span lang="bn">সাধ্য</span> (Sadhya)</span><span class="chip"><span lang="bn">কষ্ট</span> (Kasta)</span><span class="chip"><span lang="bn">অমূলজ</span> (Amulaja)</span></div></li></ul></li>
+          </ul></li>
+          <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">মহাপাত্র ঘরের পদবি</span> (Mahapatra ghor titles, Bangaja)</span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">দেব</span> (Dev)</span><span class="chip"><span lang="bn">সেন</span> (Sen)</span><span class="chip"><span lang="bn">রাহা</span> (Raha)</span><span class="chip"><span lang="bn">সিংহ</span> (Sinha)</span></div></li></ul></li>
+          <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">অন্যান্য প্রচলিত পদবি</span> (Other common titles) <span class="note">gotra varies by family</span></span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">সিংহ</span> (Sinha)</span><span class="chip"><span lang="bn">দাস</span> (Das)</span><span class="chip"><span lang="bn">নাগ</span> (Nag)</span><span class="chip"><span lang="bn">দে</span> (Dey)</span><span class="chip"><span lang="bn">সেন</span> (Sen)</span><span class="chip"><span lang="bn">কর</span> (Kar)</span><span class="chip"><span lang="bn">পালিত</span> (Palit)</span><span class="chip"><span lang="bn">ধর</span> (Dhar)</span><span class="chip"><span lang="bn">চন্দ্র</span> (Chandra)</span><span class="chip"><span lang="bn">ভদ্র</span> (Bhadra)</span><span class="chip"><span lang="bn">গুপ্ত</span> (Gupta)</span></div></li></ul></li>
+          <li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">সাধ্য মৌলিক ঘর</span> (Sadhya Maulik ghor titles) <span class="note">A–K of the commonly cited 72</span></span></button><ul><li class="cluster"><div class="chips" id="sadhya"></div></li></ul></li>
+        </ul></li>
+        <li><button class="node region" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">মহারাষ্ট্র</span> (Maharashtra)</span></button><ul><li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">চন্দ্রসেনীয় কায়স্থ প্রভু</span> (Chandraseniya Kayastha Prabhu, CKP)</span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">প্রধান</span> (Pradhan)</span><span class="chip"><span lang="bn">চিত্রে</span> (Chitre)</span><span class="chip"><span lang="bn">মাহাত্রে</span> (Mhatre)</span><span class="chip"><span lang="bn">রাজে</span> (Raje)</span><span class="chip"><span lang="bn">টিপনিস</span> (Tipnis)</span><span class="chip"><span lang="bn">গুপ্তে</span> (Gupte)</span></div></li></ul></li></ul></li>
+        <li><button class="node region" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">ওড়িশা</span> (Odisha)</span></button><ul><li><button class="node group" type="button" aria-expanded="true"><span class="sign" aria-hidden="true"></span><span><span lang="bn">করণ</span> (Karan)</span></button><ul><li class="cluster"><div class="chips"><span class="chip"><span lang="bn">মোহান্তি</span> (Mohanty)</span><span class="chip"><span lang="bn">পট্টনায়ক</span> (Patnaik)</span><span class="chip"><span lang="bn">মহাপাত্র</span> (Mahapatra)</span><span class="chip"><span lang="bn">দাস</span> (Das)</span><span class="chip"><span lang="bn">সামন্তরায়</span> (Samantaray)</span></div></li></ul></li></ul></li>
+      </ul></li></ul></li></ul>
+    </div>
+
+    <h2>The Kayasthas of Bengal</h2>
+    <p>In Bengal the community is called <span lang="bn">বাংলার কায়স্থ সমাজ</span> and is traditionally divided into four branches: <span lang="bn">দক্ষিণ রাঢ়ী</span> (Dakshin Rarhi), <span lang="bn">উত্তর রাঢ়ী</span> (Uttar Rarhi), <span lang="bn">বঙ্গজ</span> (Bangaja) and <span lang="bn">বারেন্দ্র</span> (Barendra). Family genealogies called <span lang="bn">কুলজি</span> (<em>kulaji</em>), kept and recited by professional genealogists known as <span lang="bn">ঘটক</span> (<em>ghatak</em>), recorded marriages and ranked families as <span lang="bn">কুলীন</span> (<em>kulin</em>, “of high lineage”) or lower in the order.</p>
+    <p>Tradition holds that five Kayastha families, usually named as <span lang="bn">ঘোষ</span> (Ghosh), <span lang="bn">বসু</span> (Bose), <span lang="bn">মিত্র</span> (Mitra), <span lang="bn">গুহ</span> (Guha) and <span lang="bn">দত্ত</span> (Dutta), came to Bengal with five Brahmins from Kanyakubja (Kannauj). In the usual account the first four were given the kulin rank, while Dutta remained the fifth clan. Historians regard this migration story with caution, since it is recorded mainly in later genealogical literature, but it remains central to how many Bengali families understand their own past.</p>
+
+    <h2>Titles, Gotras and Ghors of the Bengali Kayastha</h2>
+    <p>The table brings the three terms together. Gotras are firmly attached to the five original clans; for the many maulik titles the gotra depends on the individual family’s lineage, so it is left as “varies”. In the Dakshin Rarhi branch the maulik families fall into two ghors: the eight <span lang="bn">সিদ্ধ মৌলিক</span> (Siddha Maulik) and the seventy-two <span lang="bn">সাধ্য মৌলিক</span> (Sadhya Maulik). Lists of the seventy-two differ between sources, and these ranks are no longer recognised in everyday life.</p>
+    <div class="scroll">
+    <table>
+      <caption>Title (<span lang="bn">পদবি</span>), gotra (<span lang="bn">গোত্র</span>) and ghor (<span lang="bn">ঘর</span>)</caption>
+      <thead><tr><th>Title</th><th>Gotra</th><th>Ghor</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td><span lang="bn">ঘোষ</span> (Ghosh)</td><td><span lang="bn">সৌকালীন</span> (Soukalin)</td><td>Kulin</td><td>One of the five original clans</td></tr>
+        <tr><td><span lang="bn">বসু</span> (Bose, Basu)</td><td><span lang="bn">গৌতম</span> (Gautama)</td><td>Kulin</td><td>One of the five original clans</td></tr>
+        <tr><td><span lang="bn">মিত্র</span> (Mitra)</td><td><span lang="bn">বিশ্বামিত্র</span> (Viswamitra)</td><td>Kulin</td><td>One of the five original clans</td></tr>
+        <tr><td><span lang="bn">গুহ</span> (Guha)</td><td><span lang="bn">কাশ্যপ</span> (Kashyapa)</td><td>Kulin</td><td>Said to have moved east, into Bangaja</td></tr>
+        <tr><td><span lang="bn">দত্ত</span> (Dutta)</td><td><span lang="bn">মৌদ্গল্য</span> (Maudgalya)</td><td>Fifth clan; rank differs by genealogy</td><td>Remained in Bengal</td></tr>
+        <tr><td><span lang="bn">দেব</span> (Dev), <span lang="bn">সেন</span> (Sen), <span lang="bn">রাহা</span> (Raha), <span lang="bn">সিংহ</span> (Sinha)</td><td>Varies</td><td>Mahapatra (Bangaja Maulik)</td><td>Second-ranked Maulik grade</td></tr>
+        <tr><td><span lang="bn">দাস</span> (Das), <span lang="bn">নাগ</span> (Nag), <span lang="bn">দে</span> (Dey), <span lang="bn">কর</span> (Kar), <span lang="bn">পালিত</span> (Palit)</td><td>Varies</td><td>Maulik (Siddha or Sadhya, by family)</td><td>Grade depends on branch and genealogy</td></tr>
+        <tr><td><span lang="bn">ধর</span> (Dhar), <span lang="bn">চন্দ্র</span> (Chandra), <span lang="bn">ভদ্র</span> (Bhadra), <span lang="bn">গুপ্ত</span> (Gupta), <span lang="bn">আদিত্য</span> (Aditya), <span lang="bn">দাম</span> (Dam)</td><td>Varies</td><td>Sadhya Maulik (among the 72)</td><td>Names also appear in other grades in some lists</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="scroll">
+    <table>
+      <caption>A quick comparison of three major traditions</caption>
+      <thead><tr><th>Group</th><th>Region</th><th>Common surnames</th><th>Traditional strength</th></tr></thead>
+      <tbody>
+        <tr><td>Chitraguptavanshi</td><td>Northern India</td><td><span lang="bn">শ্রীবাস্তব</span> (Srivastava), <span lang="bn">মাথুর</span> (Mathur), <span lang="bn">সাক্সেনা</span> (Saxena), <span lang="bn">নিগম</span> (Nigam)</td><td>Persian and Urdu administration, law</td></tr>
+        <tr><td>Bengali Kayastha<br><span lang="bn">বাঙালি কায়স্থ</span></td><td>Bengal</td><td><span lang="bn">ঘোষ</span> (Ghosh), <span lang="bn">বসু</span> (Bose), <span lang="bn">মিত্র</span> (Mitra), <span lang="bn">দত্ত</span> (Dutta), <span lang="bn">গুহ</span> (Guha), <span lang="bn">সিংহ</span> (Sinha)</td><td>Land revenue, education, literature</td></tr>
+        <tr><td>Chandraseniya Kayastha Prabhu</td><td>Maharashtra</td><td><span lang="bn">প্রধান</span> (Pradhan), <span lang="bn">চিত্রে</span> (Chitre), <span lang="bn">মাহাত্রে</span> (Mhatre), <span lang="bn">রাজে</span> (Raje)</td><td>Court administration, military service</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>A Contested Place in the Social Order</h2>
+    <p>Where the Kayastha fit in the traditional fourfold varna scheme has long been debated. Some northern groups claim Kshatriya status through Chitragupta’s divine lineage, while in Bengal the community has often been ranked just below the Brahmins and the Baidyas and described in different sources as Shudra or as “clean” Shudra. The question was argued in courts and in the colonial censuses of the nineteenth and early twentieth centuries, and it produced caste associations that campaigned for recognition, among them the Kayastha conferences of the late nineteenth century.</p>
+    <p>Modern scholarship tends to read these disputes less as questions of ritual truth and more as evidence of how a literate, office-holding group negotiated rank in a changing political order.</p>
+
+    <h2>Notable Contributions</h2>
+    <p>Individuals of Kayastha background have been prominent in public life. Swami Vivekananda (born Narendranath Datta), Aurobindo Ghose and Subhas Chandra Bose came from Bengali Kayastha families, and Rajendra Prasad, the first President of India, was from a Kayastha family of Bihar. In Hindi and Urdu literature, Munshi Premchand was born into a Kayastha household. The pattern is consistent with the community’s long relationship with reading, writing and public service.</p>
+
+    <h2>Concluding Remarks</h2>
+    <p>The study of the Kayastha is a study of how a community defined by a function, writing, grew into a social identity with its own myths, genealogies and regional forms. It shows how literacy created political and economic influence, and how that influence was then translated into claims about status. Any serious account must keep the regional differences in view and treat origin stories as traditions to be understood, not as settled facts.</p>
+    </div>
+
+    <h2>Suggested Further Reading</h2>
+    <ul class="refs">
+      <li>Susan Bayly, <em>Caste, Society and Politics in India from the Eighteenth Century to the Modern Age</em> (Cambridge University Press, 1999).</li>
+      <li>Ronald B. Inden, <em>Marriage and Rank in Bengali Culture</em> (University of California Press, 1976).</li>
+    </ul>
+  </article>
+</main>
+
+<script>
+  const sadhya = "Aditya Aich Aikat Ankur Arnab Ash Baitosh Bal Ban Bandhu Barddhan Barma Bhadra Bhanja Bhuin Bhut Bid Bindu Bishnu Brahma Chandra Daha Dam Dhanu Dhar Dharani Gan Ganda Ghar Gui Guna Gupta Guta Hem Hes Hoda Hore Hui Indra Jas Khil Kirtti Ksham Kshem Kshom".split(" ");
+  const box = document.getElementById("sadhya");
+  sadhya.forEach(n => { const s = document.createElement("span"); s.className = "chip"; s.textContent = n; box.appendChild(s); });
+
+  const items = [...document.querySelectorAll(".tree li")].filter(li => li.querySelector(":scope > ul"));
+  function setClosed(li, closed) {
+    li.classList.toggle("closed", closed);
+    li.querySelector(":scope > .node").setAttribute("aria-expanded", String(!closed));
+  }
+  items.forEach(li => li.querySelector(":scope > .node").addEventListener("click", () => setClosed(li, !li.classList.contains("closed"))));
+  document.getElementById("expandAll").addEventListener("click", () => items.forEach(li => setClosed(li, false)));
+  document.getElementById("collapseAll").addEventListener("click", () => document.querySelectorAll(".tree li li li").forEach(li => {
+    if (li.querySelector(":scope > ul") && li.querySelector(":scope > .node.region")) setClosed(li, true);
+  }));
+</script>
+</body>
+</html>
