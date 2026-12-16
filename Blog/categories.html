@@ -1,3 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>By category | Rahul Ghosh's Blog</title>
+    <style>
 body {
     font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
     font-size: 20px;
@@ -137,3 +145,39 @@ figcaption {
     background-color: #f5f5f5;
     border-radius: 8px;
 }
+.navigation a[aria-current="page"] { color: #333; text-decoration: underline; }
+    </style>
+</head>
+
+<body>
+    <nav class="navigation">
+        <a href="blog.html">All posts</a>
+        <a href="categories.html" aria-current="page">By category</a>
+    </nav>
+    <h1>By category</h1>
+    <div class="blog-content">
+        <p><a href="#llm">LLM</a> (1) &nbsp; <a href="#programming">Programming</a> (1) &nbsp; <a href="#history">History</a> (1) &nbsp; <a href="#music">Music</a> (1) &nbsp; <a href="#miscellaneous">Miscellaneous</a> (1)</p>
+        <h2 id="llm">LLM</h2>
+        <ul>
+            <li><a href="content/LLM/LoRA/lora-fine-tuning-blog.html">Fine-Tuning an LLM with LoRA</a></li>
+        </ul>
+        <h2 id="programming">Programming</h2>
+        <ul>
+            <li><a href="content/competitiveProgramming/cp.html">Competitive Programming Resources</a></li>
+        </ul>
+        <h2 id="history">History</h2>
+        <ul>
+            <li><a href="content/History/A-study-of-kayastha/A-study-of-Kayastha.html">A study of Kayastha</a></li>
+        </ul>
+        <h2 id="music">Music</h2>
+        <ul>
+            <li><a href="content/Heavy-metal/Heavy-metal.html">How Heavy Metal Was Born?</a></li>
+        </ul>
+        <h2 id="miscellaneous">Miscellaneous</h2>
+        <ul>
+            <li><a href="content/FavouriteNumber.html">Favorite Number</a></li>
+        </ul>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-Tuning an LLM with LoRA</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#333;--soft:#555;--mute:#888;--line:#e4e4e4;--code:#f6f6f6;--b:36,113,163;--a:196,110,30;--w:46,125,80}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#181818;--ink:#e6e6e6;--soft:#c4c4c4;--mute:#999;--line:#383838;--code:#222;--b:80,160,215;--a:225,145,65;--w:80,175,120}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Noto Serif",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:0 24px 80px}
+header{padding:80px 0 40px}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);font-weight:400;line-height:1.15;margin:0 0 28px}
+.sub{font-style:italic;color:var(--soft);font-size:1.25rem;margin:0 0 28px}
+.date{font-style:italic;color:var(--mute);font-size:1rem;margin:0}
+h2{font-weight:400;font-size:1.8rem;margin:56px 0 12px;line-height:1.3}
+.eq{text-align:center;font-style:italic;font-size:1.25rem;margin:24px 0;overflow-x:auto}
+pre{background:var(--code);padding:18px;overflow-x:auto;font:14px/1.6 Consolas,Menlo,monospace;border-radius:4px}
+.viz{border-block:1px solid var(--line);padding:24px 0;margin:24px 0}
+.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:.95rem}
+button{font:inherit;background:none;color:var(--ink);border:1px solid var(--mute);border-radius:4px;padding:4px 14px;cursor:pointer}
+input{font:inherit;accent-color:rgb(var(--b))}
+.row{display:flex;align-items:center;gap:14px;overflow-x:auto;padding:24px 2px 8px}
+figure{margin:0;text-align:center;flex:none}
+figcaption{font-style:italic;font-size:.85rem;color:var(--soft);margin-top:6px}
+.grid{display:grid;gap:2px}
+.c{width:30px;height:26px;display:flex;align-items:center;justify-content:center;font:10px Consolas,monospace;border:0;padding:0;border-radius:2px;color:var(--ink)}
+button.c{cursor:pointer}
+.c.hl{outline:2px solid var(--ink);outline-offset:-2px}
+.op{font-size:1.5rem;color:var(--mute);flex:none}
+#calc{font-size:.95rem;min-height:3.5em;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-weight:400}
+th{font-style:italic;color:var(--soft)}
+.num input{width:90px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.codebox{position:relative;margin:16px 0}
+.codebox pre{margin:0;padding-top:48px}
+.copy{position:absolute;top:8px;right:8px;font:13px/1.6 "Noto Serif",Georgia,serif;background:var(--bg)}
+.tc{color:#6a737d;font-style:italic}.ts{color:#22763d}.tk{color:#a626a4}.tn{color:#a85400}.tf{color:#1f5fbf}
+@media(prefers-color-scheme:dark){.tc{color:#8b949e}.ts{color:#98c379}.tk{color:#c678dd}.tn{color:#d19a66}.tf{color:#61afef}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Fine-Tuning an LLM with LoRA</h1>
+  <p class="sub">Two Small Matrices, A and B, and Why They Are Enough</p>
+  <p class="date">December 16, 2026</p>
+</header>
+
+<p>A large language model holds millions or billions of weights. Full fine-tuning updates all of them, which needs a lot of GPU memory for gradients and optimizer states, and produces a full-size copy of the model for every task.</p>
+<p><strong>LoRA</strong> (Low-Rank Adaptation), introduced by Hu et al. in 2021, takes another route. It freezes the original weights and learns only a small correction.</p>
+
+<h2>The core idea</h2>
+<p>Take one weight matrix <em>W</em> of size <em>d × k</em>. Instead of changing it, LoRA adds the product of two thin matrices:</p>
+<div class="eq">W′ = W + (α / r) · B A</div>
+<p><em>B</em> has size <em>d × r</em>, <em>A</em> has size <em>r × k</em>, and the rank <em>r</em> is much smaller than <em>d</em> or <em>k</em>. The scaling factor <em>α / r</em> controls how strongly the update affects the model.</p>
+<p>At the start, <em>A</em> gets small random values and <em>B</em> is all zeros. So <em>BA</em> = 0, and training begins exactly from the pretrained model.</p>
+
+<h2>See the multiplication</h2>
+<p>Here <em>d = k = 8</em>. Select any cell of the result to see which row of <em>B</em> and which column of <em>A</em> create it.</p>
+<div class="viz">
+  <div class="controls">
+    <label>Rank r = <output id="rv">2</output> <input type="range" id="r" min="1" max="4" value="2"></label>
+    <label>α = <output id="av">2</output> <input type="range" id="al" min="1" max="8" value="2"></label>
+    <button id="train" type="button">Reset to before training</button>
+  </div>
+  <div class="row">
+    <figure><div class="grid" id="gB"></div><figcaption id="cB"></figcaption></figure>
+    <span class="op">×</span>
+    <figure><div class="grid" id="gA"></div><figcaption id="cA"></figcaption></figure>
+    <span class="op">=</span>
+    <figure><div class="grid" id="gW"></div><figcaption>ΔW = (α/r) BA, 8 × 8</figcaption></figure>
+  </div>
+  <p id="calc" aria-live="polite"></p>
+</div>
+
+<h2>How many parameters you save</h2>
+<p>A full update trains <em>d × k</em> values. LoRA trains only <em>r × (d + k)</em>. Try your own sizes:</p>
+<p class="controls num">
+  <label>d <input type="number" id="d" value="4096" min="1"></label>
+  <label>k <input type="number" id="k" value="4096" min="1"></label>
+  <label>r <input type="number" id="rank" value="8" min="1"></label>
+</p>
+<table>
+  <tr><th>Method</th><th>Trainable values per matrix</th></tr>
+  <tr><td>Full fine-tuning</td><td id="full"></td></tr>
+  <tr><td>LoRA</td><td id="lora"></td></tr>
+</table>
+
+<h2>Fine-tuning with Hugging Face PEFT</h2>
+<p>First install the libraries:</p>
+<pre><code>pip install transformers peft datasets accelerate</code></pre>
+<p>Then prepare a <code>train.jsonl</code> file with one <code>{"text": "..."}</code> example per line.</p>
+<pre><code>from datasets import load_dataset
+from peft import LoraConfig, get_peft_model
+from transformers import (AutoModelForCausalLM, AutoTokenizer, Trainer,
+    TrainingArguments, DataCollatorForLanguageModeling)
+
+name = "Qwen/Qwen2.5-0.5B"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForCausalLM.from_pretrained(name)
+
+config = LoraConfig(
+    r=8, lora_alpha=16, lora_dropout=0.05,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+    task_type="CAUSAL_LM")
+model = get_peft_model(model, config)   # freezes the base model
+model.print_trainable_parameters()
+
+data = load_dataset("json", data_files="train.jsonl")["train"]
+data = data.map(lambda x: tok(x["text"], truncation=True, max_length=512),
+                remove_columns=data.column_names)
+
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments("out", per_device_train_batch_size=4,
+        num_train_epochs=3, learning_rate=2e-4, logging_steps=10),
+    train_dataset=data,
+    data_collator=DataCollatorForLanguageModeling(tok, mlm=False))
+trainer.train()
+model.save_pretrained("my-lora-adapter")  # saves only the adapter</code></pre>
+
+<h2>Using the trained model</h2>
+<p>You can keep the adapter separate and switch it per task, or merge it into the base weights so inference has no extra cost:</p>
+<pre><code>merged = model.merge_and_unload()   # W = W + (α/r) BA
+merged.save_pretrained("merged-model")</code></pre>
+
+<h2>Practical tips</h2>
+<ul>
+  <li>Start with rank 8 or 16. Increase it only if validation results are weak.</li>
+  <li>Keep a validation set, and compare against the untouched base model.</li>
+  <li>If GPU memory is tight, look at QLoRA, which keeps the frozen base model in 4-bit.</li>
+  <li>Layer names differ between models, so check them before setting <code>target_modules</code>.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>LoRA works on the assumption that the change a task needs has low rank. When that holds, two small matrices can adapt a large model at a fraction of the training cost.</p>
+<p class="date">Reference: Hu, E. J. et al. “LoRA: Low-Rank Adaptation of Large Language Models.” arXiv:2106.09685, 2021.</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const N = 8;
+const val = (i, j, s) => Math.round(Math.sin((i + 1) * 12.9 + (j + 1) * 4.7 + s) * 10) / 10;
+let trained = true, sel = [0, 0];
+
+function draw() {
+  const r = +$('r').value, alpha = +$('al').value, s = alpha / r;
+  $('rv').value = r; $('av').value = alpha;
+  const B = [...Array(N)].map((_, i) => [...Array(r)].map((_, j) => trained ? val(i, j, 1) : 0));
+  const A = [...Array(r)].map((_, i) => [...Array(N)].map((_, j) => val(i, j, 7)));
+  const W = B.map(row => A[0].map((_, j) => s * row.reduce((t, v, n) => t + v * A[n][j], 0)));
+  const [si, sj] = sel;
+
+  function grid(el, M, color, max, mark, click) {
+    el.innerHTML = '';
+    el.style.gridTemplateColumns = `repeat(${M[0].length},30px)`;
+    M.forEach((row, i) => row.forEach((v, j) => {
+      const c = document.createElement(click ? 'button' : 'div');
+      c.className = 'c' + (mark(i, j) ? ' hl' : '');
+      c.style.background = `rgba(var(${color}),${0.08 + 0.6 * Math.min(Math.abs(v) / max, 1)})`;
+      c.textContent = v.toFixed(1);
+      if (click) {
+        c.type = 'button';
+        c.setAttribute('aria-label', `Row ${i + 1}, column ${j + 1}: ${v.toFixed(2)}`);
+        c.onclick = () => { sel = [i, j]; draw(); $('gW').children[i * N + j].focus(); };
+      }
+      el.appendChild(c);
+    }));
+  }
+  grid($('gB'), B, '--b', 1, i => i === si);
+  grid($('gA'), A, '--a', 1, (i, j) => j === sj);
+  grid($('gW'), W, '--w', 2 * s, (i, j) => i === si && j === sj, true);
+
+  $('cB').textContent = `B, 8 × ${r}`;
+  $('cA').textContent = `A, ${r} × 8`;
+  const terms = B[si].map((v, n) => `(${v.toFixed(1)} × ${A[n][sj].toFixed(1)})`).join(' + ');
+  $('calc').textContent = `ΔW[${si + 1}, ${sj + 1}] = (${alpha}/${r}) × [${terms}] = ${W[si][sj].toFixed(2)}`;
+  $('train').textContent = trained ? 'Reset to before training' : 'Show after training';
+}
+
+function count() {
+  const d = +$('d').value, k = +$('k').value, r = +$('rank').value;
+  const full = d * k, lora = r * (d + k);
+  $('full').textContent = full.toLocaleString('en-US');
+  $('lora').textContent = full ? `${lora.toLocaleString('en-US')} (${(100 * lora / full).toFixed(2)}% of full)` : '';
+}
+
+$('r').oninput = $('al').oninput = draw;
+$('train').onclick = () => { trained = !trained; draw(); };
+['d', 'k', 'rank'].forEach(id => $(id).oninput = count);
+draw(); count();
+
+const token = /(#.*)|("(?:[^"\\\n]|\\.)*")|\b(from|import|lambda|def|return|for|in|if|else|True|False|None)\b|\b(\d+(?:\.\d+)?(?:e-?\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/g;
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const t = document.createElement('textarea');
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    return ok;
+  }
+}
+
+document.querySelectorAll('pre').forEach(pre => {
+  const code = pre.querySelector('code');
+  code.innerHTML = code.textContent
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(token, (m, c, s, k, n) => `<span class="${c ? 'tc' : s ? 'ts' : k ? 'tk' : n ? 'tn' : 'tf'}">${m}</span>`);
+  const box = document.createElement('div');
+  const btn = document.createElement('button');
+  box.className = 'codebox';
+  btn.className = 'copy';
+  btn.type = 'button';
+  btn.textContent = 'Copy';
+  btn.onclick = async () => {
+    btn.textContent = await copyText(code.textContent) ? 'Copied' : 'Select and copy manually';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  };
+  pre.before(box);
+  box.append(btn, pre);
+});
+</script>
+</body>
+</html>

@@ -5,19 +5,164 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rahul Ghosh's Blog</title>
-    <link rel="stylesheet" href="blog.css">
+    <style>
+body {
+    font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+    font-size: 20px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    max-width: 800px;
+    line-height: 1.7;
+    color: #333;
+    background-color: #ffffff;
+}
+
+.navigation {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.navigation a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #004499;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.8rem;
+    margin-bottom: 5px;
+    margin-top: 50px;
+    text-align: left;
+    font-weight: normal;
+}
+
+.date {
+    color: #999;
+    font-size: 1rem;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.position {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.info-section {
+    margin-top: 40px;
+}
+
+h2 {
+    color: #2c3e50;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    margin-top: 30px;
+    text-align: left;
+    border-left: 4px solid #3498db;
+    padding-left: 15px;
+}
+
+.blog-content {
+    background-color: #ffffff;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin-bottom: 20px;
+}
+
+ul {
+    list-style-type: disc;
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+a {
+    color: #0099cc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #0077a3;
+    text-decoration: underline;
+}
+
+p {
+    text-align: justify;
+    margin-bottom: 15px;
+    clear: both;
+}
+
+figure {
+    display: inline-block;
+    vertical-align: top;
+    margin: 10px;
+    max-width: 200px;
+    background-color: #fff;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+figure img {
+    max-width: 100%;
+    border-radius: 4px;
+    display: block;
+}
+
+figcaption {
+    text-align: center;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+}
+
+.image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+.navigation a[aria-current="page"] { color: #333; text-decoration: underline; }
+    </style>
 </head>
 
 <body>
+    <nav class="navigation">
+        <a href="blog.html" aria-current="page">All posts</a>
+        <a href="categories.html">By category</a>
+    </nav>
     <h1>Blog</h1>
     <div class="blog-content">
         <ol>
             <li><a href="content/FavouriteNumber.html">Favorite Number</a></li>
             <li><a href="content/competitiveProgramming/cp.html">Competitive Programming Resources</a></li>
-            <!-- <li><a href="content/competitiveProgramming/cpProblemSetting.html">Competitive Programming Problem
-                    Setting</a></li> -->
+            <!-- <li><a href="content/competitiveProgramming/cpProblemSetting.html">Competitive Programming Problem Setting</a></li> -->
             <li><a href="content/Heavy-metal/Heavy-metal.html">How Heavy Metal Was Born?</a></li>
             <li><a href="content/History/A-study-of-kayastha/A-study-of-Kayastha.html">A study of Kayastha</a></li>
+            <li><a href="content/LLM/LoRA/lora-fine-tuning-blog.html">Fine-Tuning an LLM with LoRA</a></li>
         </ol>
     </div>
 </body>
