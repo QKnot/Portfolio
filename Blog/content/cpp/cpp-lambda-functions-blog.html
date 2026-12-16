@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Lambda Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #333333;
+    --sub: #555555;
+    --meta: #7a7a7a;
+    --rule: #e4e4e0;
+    --code-bg: #f5f5f2;
+    --accent: #2f5d8a;
+    --kw: #8a3b7a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1c1e;
+      --ink: #e4e4e2;
+      --sub: #b8b8b4;
+      --meta: #8f8f8b;
+      --rule: #333537;
+      --code-bg: #25272a;
+      --accent: #8db8e6;
+      --kw: #d79ac9;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 {
+    font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    line-height: 1.12;
+    margin: 0 0 1.6rem;
+  }
+  .subtitle {
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+    color: var(--sub);
+    margin: 0 0 1.8rem;
+    line-height: 1.4;
+  }
+  .date { font-style: italic; color: var(--meta); margin: 0 0 3.5rem; font-size: 1.05rem; }
+  h2 { font-weight: 600; font-size: 1.6rem; line-height: 1.3; margin: 3.2rem 0 1rem; }
+  p { margin: 0 0 1.3rem; }
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--code-bg);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  .codewrap { position: relative; margin: 0 0 1.5rem; }
+  pre {
+    background: var(--code-bg);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 0;
+    overflow-x: auto;
+    line-height: 1.6;
+    font-size: 0.92rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .k { color: var(--kw); font-weight: 600; }
+  .copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--sub);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.15rem 0.6rem;
+    cursor: pointer;
+  }
+  .copy:hover { color: var(--ink); }
+  .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  blockquote {
+    margin: 2rem 0;
+    padding: 0 0 0 1.2rem;
+    border-left: 3px solid var(--accent);
+    font-style: italic;
+    color: var(--sub);
+  }
+  .recap {
+    border-top: 1px solid var(--rule);
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    color: var(--sub);
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<main>
+  <article>
+    <h1>C++ Lambda Functions</h1>
+    <p class="subtitle">Small Anonymous Functions, Captures, and When They Are the Right Tool</p>
+    <p class="date"><time datetime="2026-12-12">December 12, 2026</time></p>
+
+    <p>Before C++11, passing a bit of custom logic to an algorithm meant writing a separate function or a functor class, often far from the place where it was used. A lambda expression removes that distance: it defines an unnamed function object right at the point of use.</p>
+
+    <h2>The syntax</h2>
+    <p>A lambda has up to four parts. The capture list in square brackets says which outside variables the lambda can use, the parameter list works like any function, the optional return type follows an arrow, and the body is a normal block of code.</p>
+    <div class="codewrap"><pre><code>[capture](parameters) -&gt; return_type {
+    body
+}</code></pre></div>
+    <p>The return type is usually deduced, so most lambdas leave it out.</p>
+    <div class="codewrap"><pre><code>#include &lt;bits/stdc++.h&gt;
+<span class="k">using namespace</span> std;
+<span class="k">int</span> main() {
+    <span class="k">auto</span> add = [](<span class="k">int</span> a, <span class="k">int</span> b) { <span class="k">return</span> a + b; };
+    cout &lt;&lt; add(2, 3) &lt;&lt; "\n";
+}</code></pre></div>
+    <p>This prints <code>5</code>. The lambda is stored in a variable declared with <code>auto</code>, because every lambda has its own unique type that you cannot write by hand. The examples use <code>using namespace std;</code>, so names like <code>cout</code> and <code>sort</code> appear without the <code>std::</code> prefix.</p>
+
+    <h2>Where lambdas shine</h2>
+    <p>The standard algorithms are the natural home for lambdas. The comparison, the predicate or the action sits right inside the call, so the reader sees everything in one place.</p>
+    <div class="codewrap"><pre><code>#include &lt;bits/stdc++.h&gt;
+<span class="k">using namespace</span> std;
+<span class="k">int</span> main() {
+    <span class="k">int</span> n;
+    cin &gt;&gt; n;
+    vector&lt;<span class="k">int</span>&gt; arr(n);
+    <span class="k">for</span> (<span class="k">auto</span> &amp;x : arr){
+        cin &gt;&gt; x;
+    }
+    sort(arr.begin(), arr.end(), [](<span class="k">int</span> a, <span class="k">int</span> b) {
+        <span class="k">return</span> a &gt; b;
+    });
+    <span class="k">int</span> evens = count_if(arr.begin(), arr.end(), [](<span class="k">int</span> n) {
+        <span class="k">return</span> n % 2 == 0;
+    });
+    for_each(arr.begin(), arr.end(), [](<span class="k">int</span> n) {
+        cout &lt;&lt; n &lt;&lt; " ";
+    });
+    cout &lt;&lt; "\n" &lt;&lt; evens &lt;&lt; "\n";
+    <span class="k">return</span> 0;
+}</code></pre></div>
+    <p>The program reads <code>n</code> and then <code>n</code> numbers. For the input <code>6</code> followed by <code>5 2 8 1 9 3</code>, the array is sorted in descending order, so it prints <code>9 8 5 3 2 1</code> and then <code>2</code> on the next line, the number of even values.</p>
+
+    <h2>Captures</h2>
+    <p>A lambda cannot see local variables unless you capture them. You choose between copying a value into the lambda and holding a reference to the original.</p>
+    <div class="codewrap"><pre><code><span class="k">int</span> factor = 3;
+<span class="k">int</span> offset = 10;
+<span class="k">auto</span> byValue = [factor](<span class="k">int</span> x) { <span class="k">return</span> x * factor; };
+<span class="k">auto</span> byRef = [&amp;offset](<span class="k">int</span> x) { <span class="k">return</span> x + offset; };
+<span class="k">auto</span> mixed = [factor, &amp;offset](<span class="k">int</span> x) { <span class="k">return</span> x * factor + offset; };
+<span class="k">auto</span> everything = [=](<span class="k">int</span> x) { <span class="k">return</span> x * factor + offset; };
+<span class="k">auto</span> everythingByRef = [&amp;](<span class="k">int</span> x) { offset += x; };</code></pre></div>
+    <p><code>[=]</code> captures everything it uses by value and <code>[&amp;]</code> captures everything it uses by reference. Naming the variables you need, as in <code>[factor, &amp;offset]</code>, is clearer and lets the reader see exactly what the lambda depends on.</p>
+    <p>A value captured by copy is read-only inside the lambda. Add <code>mutable</code> to modify the lambda's own copy.</p>
+    <div class="codewrap"><pre><code><span class="k">int</span> count = 0;
+<span class="k">auto</span> counter = [count]() <span class="k">mutable</span> { <span class="k">return</span> ++count; };
+counter();
+counter();</code></pre></div>
+    <p>The two calls return <code>1</code> and then <code>2</code>, while the original <code>count</code> outside the lambda stays <code>0</code>.</p>
+
+    <h2>Generic lambdas</h2>
+    <p>Since C++14, a parameter can be declared with <code>auto</code>, which makes the lambda work with any type that supports the operations in its body.</p>
+    <div class="codewrap"><pre><code><span class="k">auto</span> add = [](<span class="k">auto</span> a, <span class="k">auto</span> b) { <span class="k">return</span> a + b; };
+add(1, 2);
+add(1.5, 2.5);
+add(string("ab"), string("cd"));</code></pre></div>
+    <p>The three calls return <code>3</code>, <code>4.0</code> and <code>"abcd"</code>, all from one lambda.</p>
+
+    <h2>One trap: dangling references</h2>
+    <p>A lambda that captures by reference does not keep the variable alive. If the lambda outlives the variable, calling it is undefined behavior.</p>
+    <div class="codewrap"><pre><code><span class="k">auto</span> makeCounter() {
+    <span class="k">int</span> count = 0;
+    <span class="k">return</span> [&amp;count]() { <span class="k">return</span> ++count; };
+}</code></pre></div>
+    <p>Here <code>count</code> is destroyed when <code>makeCounter</code> returns, so the lambda points at memory that no longer belongs to it. Capturing by value fixes the problem.</p>
+    <div class="codewrap"><pre><code><span class="k">auto</span> makeCounter() {
+    <span class="k">int</span> count = 0;
+    <span class="k">return</span> [count]() <span class="k">mutable</span> { <span class="k">return</span> ++count; };
+}</code></pre></div>
+    <p>As a rule, capture by reference only when the lambda is used and finished before the captured variables go out of scope, as with the algorithm calls above.</p>
+
+    <blockquote>If a lambda needs a name, or more than a few lines, make it a function.</blockquote>
+
+    <p class="recap">In short: use a lambda for small, local logic passed to something else, capture only what you need, and be careful with references that outlive their owners.</p>
+  </article>
+</main>
+
+<script>
+  document.querySelectorAll(".codewrap").forEach(function (wrap) {
+    var btn = document.createElement("button");
+    btn.className = "copy";
+    btn.type = "button";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      var text = wrap.querySelector("pre").innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      }).catch(function () {
+        btn.textContent = "Press Ctrl+C";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      });
+    });
+    wrap.appendChild(btn);
+  });
+</script>
+</body>
+</html>
