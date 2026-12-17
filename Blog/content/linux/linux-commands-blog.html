@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Commands in the Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #333333;
+    --sub: #555555;
+    --meta: #7a7a7a;
+    --rule: #e4e4e0;
+    --code-bg: #f5f5f2;
+    --accent: #2f5d8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1c1e;
+      --ink: #e4e4e2;
+      --sub: #b8b8b4;
+      --meta: #8f8f8b;
+      --rule: #333537;
+      --code-bg: #25272a;
+      --accent: #8db8e6;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 {
+    font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    line-height: 1.12;
+    margin: 0 0 1.6rem;
+  }
+  .subtitle {
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+    color: var(--sub);
+    margin: 0 0 1.8rem;
+    line-height: 1.4;
+  }
+  .date { font-style: italic; color: var(--meta); margin: 0 0 3.5rem; font-size: 1.05rem; }
+  h2 { font-weight: 600; font-size: 1.6rem; line-height: 1.3; margin: 3.4rem 0 1rem; }
+  h3 { font-weight: 600; font-size: 1.2rem; line-height: 1.3; margin: 2.2rem 0 0.8rem; }
+  p { margin: 0 0 1.3rem; }
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--code-bg);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  .codewrap { position: relative; margin: 0 0 1.5rem; }
+  pre {
+    background: var(--code-bg);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 0;
+    overflow-x: auto;
+    line-height: 1.6;
+    font-size: 0.92rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--sub);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.15rem 0.6rem;
+    cursor: pointer;
+  }
+  .copy:hover { color: var(--ink); }
+  .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tablewrap { overflow-x: auto; margin: 0 0 1.8rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.55; }
+  th {
+    text-align: left;
+    font-weight: 600;
+    padding: 0.5rem 0.8rem 0.5rem 0;
+    border-bottom: 2px solid var(--rule);
+  }
+  td { padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td:first-child { white-space: nowrap; }
+  td:first-child code { background: none; padding: 0; font-size: 0.9rem; }
+  blockquote {
+    margin: 2rem 0;
+    padding: 0 0 0 1.2rem;
+    border-left: 3px solid var(--accent);
+    font-style: italic;
+    color: var(--sub);
+  }
+  .recap {
+    border-top: 1px solid var(--rule);
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    color: var(--sub);
+    font-style: italic;
+  }
+  a { color: var(--accent); }
+  h2 { scroll-margin-top: 1.5rem; }
+  ul { padding-left: 1.3rem; margin: 0 0 1.5rem; }
+  li { margin-bottom: 0.7rem; }
+  .toc {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.1rem 1.4rem;
+    margin: 0 0 3rem;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .toc strong { display: block; margin-bottom: 0.4rem; }
+  .toc ol { margin: 0; padding-left: 1.3rem; }
+  .toc li { margin: 0; }
+  .note { color: var(--sub); font-size: 0.98rem; }
+</style>
+</head>
+<body>
+<main>
+  <article>
+    <h1>Linux Commands in the Terminal</h1>
+    <p class="subtitle">From Your First ls to Pipelines, Permissions, and Automation</p>
+    <p class="date"><time datetime="2026-12-17">December 17, 2026</time></p>
+
+    <nav class="toc" aria-label="Contents">
+      <strong>In this guide</strong>
+      <ol>
+        <li><a href="#beginner">Beginner: find your way around</a></li>
+        <li><a href="#intermediate">Intermediate: search, combine, and control</a></li>
+        <li><a href="#advanced">Advanced: transform, transfer, and automate</a></li>
+        <li><a href="#troubleshooting">A worked example: why is the server slow?</a></li>
+        <li><a href="#habits">Habits that keep you safe</a></li>
+        <li><a href="#shortcuts">Shortcuts that save time</a></li>
+        <li><a href="#books">Reference books</a></li>
+      </ol>
+    </nav>
+
+    <p>The terminal is a text window where you type commands to a program called the shell, usually bash. Every command has the same shape: a name, optional flags that change how it behaves, and arguments that say what to work on. Once that pattern clicks, hundreds of commands feel familiar. This guide moves from the first commands you will type to the ones that automate real work.</p>
+
+    <h2 id="beginner">Beginner: find your way around</h2>
+    <p>Start by learning where you are and what is around you.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>pwd</code></td><td>Prints the folder you are in.</td></tr>
+        <tr><td><code>ls</code></td><td>Lists the files in the current folder.</td></tr>
+        <tr><td><code>ls -la</code></td><td>Lists everything, including hidden files, with sizes and dates.</td></tr>
+        <tr><td><code>cd projects</code></td><td>Moves into the projects folder.</td></tr>
+        <tr><td><code>cd ..</code></td><td>Goes up one level.</td></tr>
+        <tr><td><code>cd ~</code></td><td>Jumps to your home folder.</td></tr>
+        <tr><td><code>clear</code></td><td>Wipes the screen.</td></tr>
+        <tr><td><code>man ls</code></td><td>Opens the manual for a command. Press q to quit.</td></tr>
+        <tr><td><code>ls --help</code></td><td>Prints a short summary of the options.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Working with files</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>mkdir notes</code></td><td>Creates a folder.</td></tr>
+        <tr><td><code>mkdir -p a/b/c</code></td><td>Creates nested folders in one go.</td></tr>
+        <tr><td><code>touch a.txt</code></td><td>Creates an empty file, or updates its timestamp.</td></tr>
+        <tr><td><code>cp a.txt b.txt</code></td><td>Copies a file.</td></tr>
+        <tr><td><code>cp -r dir1 dir2</code></td><td>Copies a folder and everything in it.</td></tr>
+        <tr><td><code>mv a.txt docs/</code></td><td>Moves a file. With a new name as the target, it renames the file.</td></tr>
+        <tr><td><code>rm a.txt</code></td><td>Deletes a file permanently.</td></tr>
+        <tr><td><code>rm -r dir1</code></td><td>Deletes a folder and its contents.</td></tr>
+        <tr><td><code>cat a.txt</code></td><td>Prints a whole file.</td></tr>
+        <tr><td><code>less a.txt</code></td><td>Scrolls through a long file one screen at a time.</td></tr>
+        <tr><td><code>head -n 5 a.txt</code></td><td>Shows the first five lines.</td></tr>
+        <tr><td><code>tail -f app.log</code></td><td>Shows the end of a file and keeps printing new lines.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Here is a short session that uses several of them together.</p>
+    <div class="codewrap"><pre><code>mkdir project
+cd project
+touch notes.txt
+cp notes.txt backup.txt
+ls</code></pre></div>
+    <p>The last command prints <code>backup.txt notes.txt</code>. Be careful with <code>rm</code>: there is no trash can, so a deleted file is gone. Run <code>ls</code> with the same pattern first to see what will be removed.</p>
+
+    <h3>How the filesystem is laid out</h3>
+    <p>Linux has a single tree that starts at <code>/</code>. There are no drive letters. Knowing what lives where tells you where to look when something breaks.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Folder</th><th>What lives there</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>The root of the whole tree. Everything else sits beneath it.</td></tr>
+        <tr><td><code>/home</code></td><td>Personal folders, one per user.</td></tr>
+        <tr><td><code>/etc</code></td><td>System-wide configuration files.</td></tr>
+        <tr><td><code>/var</code></td><td>Data that changes while the system runs, such as logs in <code>/var/log</code>.</td></tr>
+        <tr><td><code>/tmp</code></td><td>Temporary files, usually cleared on reboot.</td></tr>
+        <tr><td><code>/usr</code></td><td>Installed programs and libraries.</td></tr>
+        <tr><td><code>/bin</code></td><td>Essential commands such as <code>ls</code> and <code>cp</code>.</td></tr>
+        <tr><td><code>/dev</code></td><td>Device files, including your disks.</td></tr>
+        <tr><td><code>/proc</code></td><td>Live information about processes and the kernel, exposed as files.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="intermediate">Intermediate: search, combine, and control</h2>
+    <p>The real power of the shell comes from small tools that do one job and can be chained together.</p>
+    <h3>Searching and counting</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>grep -rn "error" .</code></td><td>Searches every file under the current folder and prints matching lines with their line numbers.</td></tr>
+        <tr><td><code>grep -i "warn" a.log</code></td><td>Matches regardless of upper or lower case.</td></tr>
+        <tr><td><code>find . -name "*.log"</code></td><td>Finds files by name. Add <code>-mtime -7</code> to keep only files changed in the last week.</td></tr>
+        <tr><td><code>wc -l a.txt</code></td><td>Counts the lines in a file.</td></tr>
+        <tr><td><code>sort a.txt</code></td><td>Sorts lines alphabetically. Add <code>-n</code> for numbers.</td></tr>
+        <tr><td><code>uniq -c</code></td><td>Collapses repeated neighboring lines and counts them. Use it after <code>sort</code>.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Redirection and pipes</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Syntax</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>ls &gt; files.txt</code></td><td>Writes the output to a file, replacing what was there.</td></tr>
+        <tr><td><code>echo "done" &gt;&gt; log.txt</code></td><td>Appends the output to the end of a file.</td></tr>
+        <tr><td><code>make 2&gt; errors.txt</code></td><td>Sends only error messages to a file.</td></tr>
+        <tr><td><code>ls | wc -l</code></td><td>Feeds one command’s output into the next. Here it counts the files.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="codewrap"><pre><code>sort access.log | uniq -c | sort -rn | head -5</code></pre></div>
+    <p>This sorts the log so identical lines sit together, counts each group, sorts the counts from largest to smallest, and keeps the top five. Four tiny programs become one useful report.</p>
+
+    <h3>Permissions and processes</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>ls -l</code></td><td>Shows permissions such as <code>-rwxr-xr--</code>, which read as owner, group, then everyone else.</td></tr>
+        <tr><td><code>chmod +x run.sh</code></td><td>Makes a script executable.</td></tr>
+        <tr><td><code>chmod 640 a.txt</code></td><td>Owner can read and write, group can read, others get nothing.</td></tr>
+        <tr><td><code>chown user:group a.txt</code></td><td>Changes the owner and group of a file.</td></tr>
+        <tr><td><code>sudo apt update</code></td><td>Runs a command with administrator rights.</td></tr>
+        <tr><td><code>ps aux</code></td><td>Lists every running process.</td></tr>
+        <tr><td><code>top</code></td><td>Live view of CPU and memory use. Press q to quit.</td></tr>
+        <tr><td><code>kill 1234</code></td><td>Asks process 1234 to stop. <code>kill -9 1234</code> forces it.</td></tr>
+        <tr><td><code>sleep 60 &amp;</code></td><td>Runs a command in the background so the prompt returns at once.</td></tr>
+        <tr><td><code>jobs</code></td><td>Lists the background jobs of this terminal.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Networking</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>ping -c 4 example.com</code></td><td>Checks that a host answers. <code>-c 4</code> stops after four packets.</td></tr>
+        <tr><td><code>ip addr</code></td><td>Shows network interfaces and their addresses.</td></tr>
+        <tr><td><code>ss -tulpn</code></td><td>Lists listening ports and the programs that own them. Run it with <code>sudo</code> to see every process name.</td></tr>
+        <tr><td><code>curl -I https://example.com</code></td><td>Fetches only the response headers of a URL.</td></tr>
+        <tr><td><code>curl -O https://example.com/a.zip</code></td><td>Downloads a file and keeps its name.</td></tr>
+        <tr><td><code>dig example.com</code></td><td>Looks up DNS records for a domain.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Installing software</h3>
+    <p>The command depends on your distribution’s package manager.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>sudo apt install htop</code></td><td>Installs a package on Debian and Ubuntu.</td></tr>
+        <tr><td><code>sudo apt remove htop</code></td><td>Removes it again.</td></tr>
+        <tr><td><code>apt search keyword</code></td><td>Searches the package list.</td></tr>
+        <tr><td><code>sudo dnf install htop</code></td><td>Installs a package on Fedora and RHEL.</td></tr>
+        <tr><td><code>sudo pacman -S htop</code></td><td>Installs a package on Arch.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="advanced">Advanced: transform, transfer, and automate</h2>
+    <p>At this level you stop running commands one at a time and start building repeatable workflows.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>xargs</code></td><td>Turns lines of input into arguments for another command.</td></tr>
+        <tr><td><code>sed -i 's/foo/bar/g' a.txt</code></td><td>Replaces text inside a file in place.</td></tr>
+        <tr><td><code>awk '{print $1}' a.log</code></td><td>Prints the first column of every line.</td></tr>
+        <tr><td><code>tar -czf out.tar.gz dir/</code></td><td>Creates a compressed archive. Use <code>-xzf</code> to extract it.</td></tr>
+        <tr><td><code>ssh user@host</code></td><td>Opens a shell on a remote machine.</td></tr>
+        <tr><td><code>scp a.txt user@host:/tmp/</code></td><td>Copies a file to a remote machine.</td></tr>
+        <tr><td><code>rsync -av dir/ user@host:/backup/</code></td><td>Syncs a folder and sends only what changed.</td></tr>
+        <tr><td><code>df -h</code></td><td>Shows free disk space per filesystem.</td></tr>
+        <tr><td><code>du -sh *</code></td><td>Shows the size of each item in the current folder.</td></tr>
+        <tr><td><code>tee out.txt</code></td><td>Writes output to the screen and to a file at the same time.</td></tr>
+        <tr><td><code>systemctl status nginx</code></td><td>Shows whether a service is running.</td></tr>
+        <tr><td><code>journalctl -u nginx -n 50</code></td><td>Shows the last 50 log lines for a service.</td></tr>
+        <tr><td><code>crontab -e</code></td><td>Edits your scheduled jobs.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Combined, these handle jobs that would take an hour by hand.</p>
+    <div class="codewrap"><pre><code>find . -name "*.log" | xargs grep -l "timeout"
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5
+for f in *.txt; do mv "$f" "${f%.txt}.md"; done
+alias ll='ls -la'</code></pre></div>
+    <p>The first line lists every log file that mentions a timeout. The second finds the five most frequent visitors in a web log. The third renames every <code>.txt</code> file to <code>.md</code> with a loop. The fourth creates a shortcut, so typing <code>ll</code> runs <code>ls -la</code>. Add the alias to <code>~/.bashrc</code> to keep it.</p>
+    <p>To schedule work, put a line like this one in your crontab.</p>
+    <div class="codewrap"><pre><code>30 2 * * * /home/user/backup.sh</code></pre></div>
+    <p>The five fields are minute, hour, day of month, month and day of week. This entry runs the script at 2:30 every night.</p>
+
+    <h3>Environment variables and PATH</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>echo $PATH</code></td><td>Prints the folders the shell searches when you type a command.</td></tr>
+        <tr><td><code>export EDITOR=nano</code></td><td>Sets a variable for this shell and the programs it starts.</td></tr>
+        <tr><td><code>env</code></td><td>Lists all environment variables.</td></tr>
+        <tr><td><code>which python3</code></td><td>Shows which file runs when you type a command.</td></tr>
+        <tr><td><code>source ~/.bashrc</code></td><td>Reloads your shell configuration without opening a new terminal.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Your first shell script</h3>
+    <p>A script is a text file of commands. Save the following as <code>backup.sh</code>.</p>
+    <div class="codewrap"><pre><code>#!/bin/bash
+set -euo pipefail
+backup_dir="$HOME/backups"
+mkdir -p "$backup_dir"
+tar -czf "$backup_dir/docs-$(date +%F).tar.gz" "$HOME/Documents"
+echo "Backup finished"</code></pre></div>
+    <p>The first line tells the system to run the file with bash. <code>set -euo pipefail</code> makes the script stop at the first error, at any unset variable, and at a failure inside a pipe, instead of carrying on and doing damage. The variables are wrapped in quotes so a path containing spaces does not break the command. <code>$(date +%F)</code> inserts today’s date, such as <code>2026-12-17</code>, into the archive name. Make it executable and run it.</p>
+    <div class="codewrap"><pre><code>chmod +x backup.sh
+./backup.sh</code></pre></div>
+    <p>The <code>./</code> is required because the current folder is not in your <code>PATH</code>, so the shell would not find the script by name alone.</p>
+
+    <h2 id="troubleshooting">A worked example: why is the server slow?</h2>
+    <p>Real troubleshooting is a habit of starting broad and narrowing down. These five commands cover most slow-machine problems.</p>
+    <div class="codewrap"><pre><code>uptime
+ps aux --sort=-%mem | head -5
+df -h
+du -sh /var/log/* | sort -h | tail -3
+journalctl -p err -n 20</code></pre></div>
+    <p><code>uptime</code> prints the load average for the last one, five and fifteen minutes. Compare it with the number of CPU cores from <code>nproc</code>: a load well above that number means the machine is overloaded. The second command lists the five processes using the most memory, which usually names the culprit. <code>df -h</code> checks for a full disk, since a filesystem at 100 percent breaks databases, logs and package installs in confusing ways. If a disk is full, <code>du</code> piped through <code>sort -h</code> shows which folders are largest. Finally, <code>journalctl -p err</code> prints the most recent error-level log entries, which often explain what the other commands only hint at.</p>
+
+    <h2 id="habits">Habits that keep you safe</h2>
+    <ul>
+      <li>Quote variables and paths that might contain spaces.</li>
+      <li>Preview destructive commands. Run <code>ls</code> with the same pattern before <code>rm</code>, and use <code>rm -i</code> when unsure.</li>
+      <li>Use <code>sudo</code> only for the command that needs it, never as a default shell.</li>
+      <li>Read a script before running it, especially one piped from the internet straight into a shell.</li>
+      <li>Check <code>man</code> or <code>--help</code> for any flag you do not recognize.</li>
+      <li>Keep a copy before bulk edits. <code>sed -i.bak</code> saves the original beside the changed file.</li>
+    </ul>
+
+    <h2 id="shortcuts">Shortcuts that save time</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+      <tbody>
+        <tr><td><code>Tab</code></td><td>Completes file and command names. Press it twice to see the options.</td></tr>
+        <tr><td><code>↑</code></td><td>Brings back the previous command.</td></tr>
+        <tr><td><code>Ctrl+R</code></td><td>Searches your command history as you type.</td></tr>
+        <tr><td><code>Ctrl+C</code></td><td>Stops the command that is running.</td></tr>
+        <tr><td><code>Ctrl+L</code></td><td>Clears the screen.</td></tr>
+        <tr><td><code>Ctrl+A</code> / <code>Ctrl+E</code></td><td>Jumps to the start or end of the line.</td></tr>
+        <tr><td><code>!!</code></td><td>Repeats the last command, handy as <code>sudo !!</code>.</td></tr>
+      </tbody>
+    </table></div>
+
+    <blockquote>Read the manual page before you reach for a search engine. Most answers are already on your machine.</blockquote>
+
+    <h2 id="books">Reference books</h2>
+    <p>Two books are worth keeping beside the terminal. The first, by William Shotts, is a patient introduction to the shell and shell scripting. The second, by Brian Ward, explains what happens underneath: booting, the kernel, devices, networking and services.</p>
+    <ul>
+      <li>
+        <a href="books/How_Linux_Works_what_Every_Superuser_Should_Know_2nd_Edition.pdf">
+          How Linux Works: What Every Superuser Should Know, 2nd Edition
+        </a>
+      </li>
+      <li>
+        <a href="books/ShottsWEJr-The-Linux-Command-Line-A-Complete-Introduction-2012.pdf">
+          The Linux Command Line: A Complete Introduction
+        </a>
+      </li>
+    </ul>
+    <p class="note">The links point to a <code>books</code> folder, so keep the PDFs in a folder named <code>books</code> next to this HTML file.</p>
+
+    <p class="recap">In short: learn to move and read files first, then learn to chain commands with pipes, and finally script the repeating parts so the terminal does the work for you.</p>
+  </article>
+</main>
+
+<script>
+  document.querySelectorAll(".codewrap").forEach(function (wrap) {
+    var btn = document.createElement("button");
+    btn.className = "copy";
+    btn.type = "button";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      var text = wrap.querySelector("pre").innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      }).catch(function () {
+        btn.textContent = "Press Ctrl+C";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      });
+    });
+    wrap.appendChild(btn);
+  });
+</script>
+</body>
+</html>
