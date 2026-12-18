@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MOSFET: How It Works and How Logic Gates Are Built</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#333; --soft:#555; --mute:#777; --line:#ddd; --wash:#f6f6f4; --on:#1f6f43; --off:#999; --hi:#b3402a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Noto Serif', Georgia, 'Times New Roman', serif; font-size:1.125rem; line-height:1.8; }
+  main { max-width:46rem; margin:0 auto; padding:4.5rem 1.5rem 6rem; }
+  h1 { font-weight:400; font-size:clamp(2.4rem, 7vw, 4.4rem); line-height:1.15; margin:0 0 1.6rem; letter-spacing:-.01em; }
+  .sub { font-style:italic; color:var(--soft); font-size:clamp(1.2rem, 3vw, 1.6rem); line-height:1.4; margin:0 0 1.8rem; }
+  .date { font-style:italic; color:var(--mute); font-size:1.05rem; margin:0 0 3.5rem; }
+  h2 { font-weight:400; font-size:2rem; line-height:1.25; margin:3.6rem 0 1rem; }
+  h3 { font-weight:700; font-size:1.2rem; margin:2.2rem 0 .4rem; }
+  p { margin:0 0 1.25rem; }
+  a { color:inherit; }
+  .eq { border-left:3px solid var(--line); padding:.4rem 0 .4rem 1.2rem; margin:1.4rem 0; font-style:italic; overflow-x:auto; white-space:nowrap; }
+  figure { margin:2rem 0; }
+  figcaption { font-style:italic; color:var(--mute); font-size:.95rem; margin-top:.5rem; line-height:1.5; }
+  svg { width:100%; height:auto; display:block; }
+  svg text { font-family:'Noto Serif', Georgia, serif; fill:var(--ink); }
+  svg .w { stroke:var(--ink); stroke-width:2; fill:none; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; margin:1.4rem 0; font-size:1rem; line-height:1.5; min-width:18rem; }
+  th, td { border-bottom:1px solid var(--line); padding:.45rem 1.1rem .45rem 0; text-align:left; }
+  th { font-weight:700; }
+  .foot { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--mute); font-style:italic; font-size:.95rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<main>
+<article>
+
+<h1>The MOSFET: How It Works and How Logic Gates Are Built</h1>
+<p class="sub">One Tiny Switch, and How NOT, AND and OR Are Made From It</p>
+<p class="date">December 18, 2026</p>
+
+<p>Every processor you have ever used is made of one repeating part: the metal-oxide-semiconductor field-effect transistor, or MOSFET. A modern chip holds billions of them. Each one does something very simple. It lets current flow between two terminals when a voltage is applied to a third. Everything else, from addition to image recognition, is built by wiring enough of these switches together.</p>
+<p>This post explains how a single MOSFET works, then uses two types of them to build the NOT, NAND, AND, NOR, OR, XOR and XNOR gates, with a transistor-level diagram for each.</p>
+
+<h2>What a MOSFET is made of</h2>
+<p>A MOSFET has four regions. The <strong>source</strong> and <strong>drain</strong> are two heavily doped patches of silicon. Between them lies the <strong>channel</strong>, a stretch of the lightly doped <strong>body</strong> (also called the substrate). Above the channel sits a very thin layer of insulating oxide, and on top of that is the <strong>gate</strong>, a conductor that touches nothing electrically.</p>
+
+<figure>
+<svg viewBox="0 0 640 290" role="img" aria-label="Cross-section of an NMOS transistor showing gate, oxide, source, drain and p-type body">
+  <rect x="40" y="170" width="560" height="100" fill="#ececE6" stroke="#333" stroke-width="2"/>
+  <rect x="100" y="170" width="110" height="50" fill="#cfd8cf" stroke="#333" stroke-width="2"/>
+  <rect x="430" y="170" width="110" height="50" fill="#cfd8cf" stroke="#333" stroke-width="2"/>
+  <rect x="200" y="150" width="240" height="20" fill="#e9dcc3" stroke="#333" stroke-width="2"/>
+  <rect x="200" y="100" width="240" height="50" fill="#bdbdbd" stroke="#333" stroke-width="2"/>
+  <path class="w" d="M155 170V60M320 100V60M485 170V60"/>
+  <text x="155" y="48" text-anchor="middle">Source</text>
+  <text x="320" y="48" text-anchor="middle">Gate</text>
+  <text x="485" y="48" text-anchor="middle">Drain</text>
+  <text x="155" y="200" text-anchor="middle" font-size="15">n+</text>
+  <text x="485" y="200" text-anchor="middle" font-size="15">n+</text>
+  <text x="320" y="165" text-anchor="middle" font-size="13">oxide (insulator)</text>
+  <text x="320" y="250" text-anchor="middle" font-size="16">p-type body</text>
+  <text x="320" y="196" text-anchor="middle" font-size="13" fill="#333">channel forms here</text>
+</svg>
+<figcaption>An n-channel MOSFET (NMOS). The oxide stops any current from flowing into the gate, so the gate controls the channel only through its electric field.</figcaption>
+</figure>
+
+<p>There are two complementary types. An <strong>NMOS</strong> transistor has n-type source and drain in a p-type body, and it conducts when the gate is <em>high</em>. A <strong>PMOS</strong> transistor is the mirror image, with p-type source and drain in an n-type body, and it conducts when the gate is <em>low</em>. Having both is what makes CMOS (complementary MOS) logic possible.</p>
+
+<h2>How the gate turns the channel on</h2>
+<p>Take an NMOS with its source and body at 0 V. The body is p-type, so it is full of positive "holes" and has very few free electrons. With the gate at 0 V, the source and drain are separated by p-type silicon, which acts like two back-to-back diodes. No current flows. The transistor is <strong>off</strong>.</p>
+<p>Now raise the gate voltage. The gate and the body form a capacitor with the oxide as the dielectric. A positive gate pushes holes away from the surface and pulls electrons toward it. Once the gate voltage passes a critical value, the <strong>threshold voltage</strong> V<sub>th</sub>, enough electrons gather under the oxide to form a thin conducting layer that joins source to drain. This layer is called an <em>inversion layer</em> because the surface has flipped from p-type to n-type behaviour. The transistor is <strong>on</strong>.</p>
+
+<h3>The three operating regions</h3>
+<p>Once the channel exists, the current depends on the drain-source voltage V<sub>DS</sub> as well. With V<sub>GS</sub> the gate-source voltage and k = μ<sub>n</sub>C<sub>ox</sub>(W/L) a constant set by the device size and process:</p>
+
+<table>
+<thead><tr><th>Region</th><th>Condition</th><th>Drain current</th></tr></thead>
+<tbody>
+<tr><td>Cutoff</td><td>V<sub>GS</sub> &lt; V<sub>th</sub></td><td>I<sub>D</sub> ≈ 0</td></tr>
+<tr><td>Triode (linear)</td><td>V<sub>DS</sub> &lt; V<sub>GS</sub> − V<sub>th</sub></td><td>I<sub>D</sub> = k[(V<sub>GS</sub> − V<sub>th</sub>)V<sub>DS</sub> − V<sub>DS</sub>²/2]</td></tr>
+<tr><td>Saturation</td><td>V<sub>DS</sub> ≥ V<sub>GS</sub> − V<sub>th</sub></td><td>I<sub>D</sub> = (k/2)(V<sub>GS</sub> − V<sub>th</sub>)²</td></tr>
+</tbody>
+</table>
+
+<p>In the triode region the channel behaves like a voltage-controlled resistor. In saturation the channel is "pinched off" near the drain and the current stops depending on V<sub>DS</sub>, which is why saturation is used for amplifiers. Digital logic does something different: it only ever uses the two extremes, cutoff (an open switch) and a strongly driven triode region (a closed switch with low resistance).</p>
+
+<h2>The MOSFET as a switch</h2>
+<p>For logic, we treat each transistor as a switch controlled by its gate:</p>
+<table>
+<thead><tr><th>Type</th><th>Gate = 0 (low)</th><th>Gate = 1 (high)</th><th>Passes well</th></tr></thead>
+<tbody>
+<tr><td>NMOS</td><td>open (off)</td><td>closed (on)</td><td>a strong 0</td></tr>
+<tr><td>PMOS</td><td>closed (on)</td><td>open (off)</td><td>a strong 1</td></tr>
+</tbody>
+</table>
+<p>The last column explains the whole design. An NMOS pulls its output all the way to ground but struggles to reach the full supply voltage, because it turns itself off as the output rises toward V<sub>DD</sub> − V<sub>th</sub>. A PMOS has the opposite weakness. So CMOS gates put PMOS transistors in a <strong>pull-up network</strong> (connecting the output to V<sub>DD</sub>) and NMOS transistors in a <strong>pull-down network</strong> (connecting the output to ground). The two networks are designed so that exactly one of them conducts for every input combination.</p>
+
+<h2>The NOT gate: a CMOS inverter</h2>
+<p>The inverter is the simplest gate and the building block for all the others. It uses one PMOS on top and one NMOS on the bottom, with their gates tied together as the input and their drains tied together as the output.</p>
+
+<figure>
+<svg viewBox="0 0 520 330" role="img" aria-label="CMOS inverter schematic with a PMOS pull-up and NMOS pull-down">
+  <path class="w" d="M330 30H390M360 30V75M360 75H330M330 70V130M360 125H330M318 75V125M310 100H170"/>
+  <circle cx="314" cy="100" r="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <path class="w" d="M360 125V205M360 205H330M330 200V260M360 255H330M318 205V255M318 230H170M170 100V230M100 165H170M360 165H450M360 255V292M338 292H382M346 300H374M354 308H366"/>
+  <circle cx="170" cy="165" r="4" fill="#333"/>
+  <circle cx="360" cy="165" r="4" fill="#333"/>
+  <text x="396" y="35">V<tspan font-size="12" dy="4">DD</tspan></text>
+  <text x="70" y="171">A</text>
+  <text x="458" y="171">Y</text>
+  <text x="378" y="104" font-size="15">PMOS</text>
+  <text x="378" y="238" font-size="15">NMOS</text>
+</svg>
+<figcaption>The inverter: PMOS to V<sub>DD</sub>, NMOS to ground, one shared input and one shared output. The small circle on the PMOS gate marks it as active-low.</figcaption>
+</figure>
+
+<p>When A = 0, the NMOS is off and the PMOS is on, so the output is connected to V<sub>DD</sub> and reads 1. When A = 1, the PMOS is off and the NMOS is on, so the output is pulled to ground and reads 0. In both cases only one transistor conducts, so there is no steady path from V<sub>DD</sub> to ground. This is why CMOS uses almost no power while sitting still. Energy is spent mainly during the brief moment of switching.</p>
+
+<h2>The NAND gate, and AND built from it</h2>
+<p>You might expect AND to be the natural gate to build, but a single-stage CMOS gate is always <em>inverting</em>. Rising inputs turn NMOS transistors on and PMOS transistors off, so a rising input can only ever pull the output down. So CMOS builds <strong>NAND</strong> first, then adds an inverter to get AND.</p>
+<h3>NAND (two inputs)</h3>
+<p>The output should be 0 only when A <em>and</em> B are both 1. So the pull-down network has two NMOS transistors in <strong>series</strong>: current flows only when both are on. The pull-up network is the exact dual, two PMOS transistors in <strong>parallel</strong>: the output is pulled high if either A or B is 0. That makes four transistors.</p><figure><div class="scroll"><svg viewBox="0 0 340 330" style="min-width:320px" role="img" aria-label="NAND gate transistor schematic"><path class="w" d="M84 30H236M70 50V110M70 55H100M70 105H100M58 55V105M50 80L28 80M100 30L100 55M100 105L100 135M190 50V110M190 55H220M190 105H220M178 55V105M170 80L148 80M220 30L220 55M220 105L220 135M100 135L220 135M190 160V220M190 165H220M190 215H220M178 165V215M178 190L148 190M190 230V290M190 235H220M190 285H220M178 235V285M178 260L148 260M220 135L220 165M220 215L220 235M220 285L220 293M206 293H234M212 300H228M217 307H223M220 135L290 135"/><circle cx="54" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="174" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="220" cy="135" r="4" fill="#333"/><text x="24" y="85" text-anchor="end" font-size="15">A</text><text x="144" y="85" text-anchor="end" font-size="15">B</text><text x="144" y="195" text-anchor="end" font-size="15">B</text><text x="144" y="265" text-anchor="end" font-size="15">A</text><text x="298" y="140" text-anchor="start" font-size="15">Y</text><text x="242" y="35" font-size="15">V<tspan font-size="11" dy="4">DD</tspan></text></svg></div><figcaption>NAND: two PMOS in parallel pull the output up, two NMOS in series pull it down.</figcaption></figure>
+<h3>AND = NAND followed by NOT</h3>
+<p>Feed the NAND output into an inverter and the result is A·B. An AND gate therefore takes six transistors: four for the NAND, two for the inverter.</p><figure><div class="scroll"><svg viewBox="0 0 480 330" style="min-width:440px" role="img" aria-label="AND gate transistor schematic"><path class="w" d="M84 30H376M70 50V110M70 55H100M70 105H100M58 55V105M50 80L28 80M100 30L100 55M100 105L100 135M190 50V110M190 55H220M190 105H220M178 55V105M170 80L148 80M220 30L220 55M220 105L220 135M100 135L220 135M190 160V220M190 165H220M190 215H220M178 165V215M178 190L148 190M190 230V290M190 235H220M190 285H220M178 235V285M178 260L148 260M220 135L220 165M220 215L220 235M220 285L220 293M206 293H234M212 300H228M217 307H223M220 135L280 135M330 50V110M330 55H360M330 105H360M318 55V105M310 80L280 80M330 160V220M330 165H360M330 215H360M318 165V215M318 190L280 190M280 80L280 190M360 30L360 55M360 105L360 165M360 215L360 223M346 223H374M352 230H368M357 237H363M360 135L420 135"/><circle cx="54" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="174" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="220" cy="135" r="4" fill="#333"/><circle cx="280" cy="135" r="4" fill="#333"/><circle cx="314" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="360" cy="135" r="4" fill="#333"/><text x="24" y="85" text-anchor="end" font-size="15">A</text><text x="144" y="85" text-anchor="end" font-size="15">B</text><text x="144" y="195" text-anchor="end" font-size="15">B</text><text x="144" y="265" text-anchor="end" font-size="15">A</text><text x="250" y="127" text-anchor="middle" font-size="15">X</text><text x="428" y="140" text-anchor="start" font-size="15">Y</text><text x="382" y="35" font-size="15">V<tspan font-size="11" dy="4">DD</tspan></text></svg></div><figcaption>AND: the NAND stage (left) followed by an inverter (right). X is the NAND output. Six transistors in total.</figcaption></figure>
+
+<table>
+<thead><tr><th>A</th><th>B</th><th>NAND</th><th>AND</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+
+<h2>The NOR gate, and OR built from it</h2>
+<p>OR follows the same pattern. The NOR gate outputs 0 when A <em>or</em> B is 1. So the pull-down network has two NMOS in <strong>parallel</strong> (either one can pull the output low), and the pull-up network has two PMOS in <strong>series</strong> (both must be on to pull it high). Add an inverter after it and you have OR, again with six transistors.</p><figure><div class="scroll"><svg viewBox="0 0 340 340" style="min-width:320px" role="img" aria-label="NOR gate transistor schematic"><path class="w" d="M204 30H236M190 50V110M190 55H220M190 105H220M178 55V105M170 80L148 80M190 120V180M190 125H220M190 175H220M178 125V175M170 150L148 150M220 30L220 55M220 105L220 125M220 175L220 205M100 205L220 205M70 225V285M70 230H100M70 280H100M58 230V280M58 255L28 255M190 225V285M190 230H220M190 280H220M178 230V280M178 255L148 255M100 205L100 230M220 205L220 230M100 280L100 300L220 300L220 280M160 300L160 308M146 308H174M152 315H168M157 322H163M220 205L290 205"/><circle cx="174" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="174" cy="150" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="220" cy="205" r="4" fill="#333"/><text x="144" y="85" text-anchor="end" font-size="15">A</text><text x="144" y="155" text-anchor="end" font-size="15">B</text><text x="24" y="260" text-anchor="end" font-size="15">A</text><text x="144" y="260" text-anchor="end" font-size="15">B</text><text x="298" y="210" text-anchor="start" font-size="15">Y</text><text x="242" y="35" font-size="15">V<tspan font-size="11" dy="4">DD</tspan></text></svg></div><figcaption>NOR: two PMOS in series pull the output up, two NMOS in parallel pull it down.</figcaption></figure><figure><div class="scroll"><svg viewBox="0 0 480 340" style="min-width:440px" role="img" aria-label="OR gate transistor schematic"><path class="w" d="M204 30H376M190 50V110M190 55H220M190 105H220M178 55V105M170 80L148 80M190 120V180M190 125H220M190 175H220M178 125V175M170 150L148 150M220 30L220 55M220 105L220 125M220 175L220 205M100 205L220 205M70 225V285M70 230H100M70 280H100M58 230V280M58 255L28 255M190 225V285M190 230H220M190 280H220M178 230V280M178 255L148 255M100 205L100 230M220 205L220 230M100 280L100 300L220 300L220 280M160 300L160 308M146 308H174M152 315H168M157 322H163M220 205L280 205M330 120V180M330 125H360M330 175H360M318 125V175M310 150L280 150M330 230V290M330 235H360M330 285H360M318 235V285M318 260L280 260M280 150L280 260M360 30L360 125M360 175L360 235M360 285L360 293M346 293H374M352 300H368M357 307H363M360 205L420 205"/><circle cx="174" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="174" cy="150" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="220" cy="205" r="4" fill="#333"/><circle cx="280" cy="205" r="4" fill="#333"/><circle cx="314" cy="150" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="360" cy="205" r="4" fill="#333"/><text x="144" y="85" text-anchor="end" font-size="15">A</text><text x="144" y="155" text-anchor="end" font-size="15">B</text><text x="24" y="260" text-anchor="end" font-size="15">A</text><text x="144" y="260" text-anchor="end" font-size="15">B</text><text x="250" y="197" text-anchor="middle" font-size="15">X</text><text x="428" y="210" text-anchor="start" font-size="15">Y</text><text x="382" y="35" font-size="15">V<tspan font-size="11" dy="4">DD</tspan></text></svg></div><figcaption>OR: the NOR stage (left) followed by an inverter (right). X is the NOR output. Six transistors in total.</figcaption></figure>
+<p>The rule that ties all of these together: wherever the pull-down network has transistors in series, the pull-up network has them in parallel, and the other way around. The two networks are always duals of each other, which guarantees one is on whenever the other is off.</p>
+
+<table>
+<thead><tr><th>A</th><th>B</th><th>NOR</th><th>OR</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+
+<h2>XOR and XNOR</h2>
+<p>XOR outputs 1 when its two inputs <em>differ</em>, and XNOR outputs 1 when they are the <em>same</em>. Neither fits the simple series and parallel pattern, because the output depends on a comparison rather than on "all" or "any" inputs being high. The usual fix is a <strong>complex gate</strong>, where the pull-down network mixes series and parallel branches.</p>
+<p>One compact way to see it: A XNOR B = A·B + NOT(A + B), meaning the inputs are either both 1 or both 0. A complex AND-OR-INVERT (AOI) gate computes the inverse of that, which is XOR. So XOR needs two stages. A NOR gate first produces C = NOT(A + B). Then an AOI stage computes Y = NOT(A·B + C). Its pull-down network has A and B in series (the A·B term) in parallel with C. Its pull-up network is the dual: A and B in parallel, in series with C.</p><figure><div class="scroll"><svg viewBox="0 0 720 430" style="min-width:640px" role="img" aria-label="XOR gate transistor schematic"><path class="w" d="M204 30H476M190 50V110M190 55H220M190 105H220M178 55V105M170 80L148 80M190 120V180M190 125H220M190 175H220M178 125V175M170 150L148 150M220 30L220 55M220 105L220 125M220 175L220 205M100 205L220 205M70 225V285M70 230H100M70 280H100M58 230V280M58 255L28 255M190 225V285M190 230H220M190 280H220M178 230V280M178 255L148 255M100 205L100 230M220 205L220 230M100 280L100 300L220 300L220 280M160 300L160 308M146 308H174M152 315H168M157 322H163M220 205L250 205M430 50V110M430 55H460M430 105H460M418 55V105M410 80L388 80M460 30L460 55M460 105L460 125M400 125L520 125M370 140V200M370 145H400M370 195H400M358 145V195M350 170L328 170M490 140V200M490 145H520M490 195H520M478 145V195M470 170L448 170M400 125L400 145M520 125L520 145M400 195L400 225L520 225L520 195M370 245V305M370 250H400M370 300H400M358 250V300M358 275L328 275M490 245V305M490 250H520M490 300H520M478 250V300M478 275L448 275M370 315V375M370 320H400M370 370H400M358 320V370M358 345L328 345M400 225L400 250M520 225L520 250M400 300L400 320M400 370L400 385L520 385L520 300M460 385L460 393M446 393H474M452 400H468M457 407H463M520 225L580 225"/><circle cx="174" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="174" cy="150" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="220" cy="205" r="4" fill="#333"/><circle cx="414" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="460" cy="125" r="4" fill="#333"/><circle cx="354" cy="170" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="474" cy="170" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="520" cy="225" r="4" fill="#333"/><text x="144" y="85" text-anchor="end" font-size="15">A</text><text x="144" y="155" text-anchor="end" font-size="15">B</text><text x="24" y="260" text-anchor="end" font-size="15">A</text><text x="144" y="260" text-anchor="end" font-size="15">B</text><text x="256" y="210" text-anchor="start" font-size="15">C</text><text x="384" y="85" text-anchor="end" font-size="15">C</text><text x="324" y="175" text-anchor="end" font-size="15">A</text><text x="444" y="175" text-anchor="end" font-size="15">B</text><text x="324" y="280" text-anchor="end" font-size="15">A</text><text x="444" y="280" text-anchor="end" font-size="15">C</text><text x="324" y="350" text-anchor="end" font-size="15">B</text><text x="588" y="230" text-anchor="start" font-size="15">Y = A ⊕ B</text><text x="482" y="35" font-size="15">V<tspan font-size="11" dy="4">DD</tspan></text></svg></div><figcaption>XOR: a NOR stage produces C = NOT(A + B). The second stage computes Y = NOT(A·B + C). The inputs A and B go to both stages, and C is the NOR output. Ten transistors in total.</figcaption></figure><table>
+<thead><tr><th>A</th><th>B</th><th>XOR</th><th>XNOR</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+<p>The XOR circuit above uses ten transistors. An XNOR is the same circuit with an inverter on the output, which brings it to twelve. There are other designs, such as pass-transistor XORs with fewer devices, but they give up the full voltage swing and drive strength of fully complementary logic, so this version is the safe, textbook choice.</p><figure><div class="scroll"><svg viewBox="0 0 820 430" style="min-width:720px" role="img" aria-label="XNOR gate transistor schematic"><path class="w" d="M204 30H676M190 50V110M190 55H220M190 105H220M178 55V105M170 80L148 80M190 120V180M190 125H220M190 175H220M178 125V175M170 150L148 150M220 30L220 55M220 105L220 125M220 175L220 205M100 205L220 205M70 225V285M70 230H100M70 280H100M58 230V280M58 255L28 255M190 225V285M190 230H220M190 280H220M178 230V280M178 255L148 255M100 205L100 230M220 205L220 230M100 280L100 300L220 300L220 280M160 300L160 308M146 308H174M152 315H168M157 322H163M220 205L250 205M430 50V110M430 55H460M430 105H460M418 55V105M410 80L388 80M460 30L460 55M460 105L460 125M400 125L520 125M370 140V200M370 145H400M370 195H400M358 145V195M350 170L328 170M490 140V200M490 145H520M490 195H520M478 145V195M470 170L448 170M400 125L400 145M520 125L520 145M400 195L400 225L520 225L520 195M370 245V305M370 250H400M370 300H400M358 250V300M358 275L328 275M490 245V305M490 250H520M490 300H520M478 250V300M478 275L448 275M370 315V375M370 320H400M370 370H400M358 320V370M358 345L328 345M400 225L400 250M520 225L520 250M400 300L400 320M400 370L400 385L520 385L520 300M460 385L460 393M446 393H474M452 400H468M457 407H463M520 225L580 225M630 140V200M630 145H660M630 195H660M618 145V195M610 170L580 170M630 250V310M630 255H660M630 305H660M618 255V305M618 280L580 280M580 170L580 280M660 30L660 145M660 195L660 255M660 305L660 313M646 313H674M652 320H668M657 327H663M660 225L720 225"/><circle cx="174" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="174" cy="150" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="220" cy="205" r="4" fill="#333"/><circle cx="414" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="460" cy="125" r="4" fill="#333"/><circle cx="354" cy="170" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="474" cy="170" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="520" cy="225" r="4" fill="#333"/><circle cx="580" cy="225" r="4" fill="#333"/><circle cx="614" cy="170" r="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="660" cy="225" r="4" fill="#333"/><text x="144" y="85" text-anchor="end" font-size="15">A</text><text x="144" y="155" text-anchor="end" font-size="15">B</text><text x="24" y="260" text-anchor="end" font-size="15">A</text><text x="144" y="260" text-anchor="end" font-size="15">B</text><text x="256" y="210" text-anchor="start" font-size="15">C</text><text x="384" y="85" text-anchor="end" font-size="15">C</text><text x="324" y="175" text-anchor="end" font-size="15">A</text><text x="444" y="175" text-anchor="end" font-size="15">B</text><text x="324" y="280" text-anchor="end" font-size="15">A</text><text x="444" y="280" text-anchor="end" font-size="15">C</text><text x="324" y="350" text-anchor="end" font-size="15">B</text><text x="550" y="217" text-anchor="middle" font-size="15">X</text><text x="728" y="230" text-anchor="start" font-size="15">Y = A ⊙ B</text><text x="682" y="35" font-size="15">V<tspan font-size="11" dy="4">DD</tspan></text></svg></div><figcaption>XNOR: the XOR circuit followed by an inverter. X is the XOR output. Twelve transistors in total.</figcaption></figure>
+<h2>Why this design wins</h2>
+<p>Every gate above comes from the same recipe: a pull-down network of NMOS, its dual pull-up network of PMOS, and an inverter when a non-inverting function is needed. The result has full voltage swing at the output (a clean 0 and a clean 1), almost no static power, and gates that can drive other gates. It is also why NAND and NOR are the workhorses of real chips: they cost four transistors against six for AND and OR, and either one alone is enough to build any other logic function.</p>
+
+<p class="foot">Simplified models are used throughout. Real transistors also show effects such as channel-length modulation, body effect and leakage current, which matter in practical circuit design.</p>
+
+</article>
+</main>
+
+</body>
+</html>
