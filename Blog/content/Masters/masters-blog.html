@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undergrad Topics You Should Know for a Master’s Entrance Examination</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mut:#666;--line:#ccc;--blue:#1A56A8;--alt:#f4f4f4;--a:#F4D3CC;--b:#FAE3BF;--c:#DCEAD6;--d:#DCE5F1}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#1b1c1e;--ink:#eaeaea;--mut:#aaa;--line:#444;--blue:#8ab4f0;--alt:#242528;--a:#55302b;--b:#52401f;--c:#2c4429;--d:#29384f;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "STIX Two Text",Georgia,serif}
+main{max-width:60rem;margin:auto;padding:2.5rem 1rem}
+header{font-family:"Noto Serif",Georgia,serif;margin-bottom:2.5rem}h1{font-weight:400;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.15;margin:0}.sub,.date{font-style:italic}.sub{font-size:1.2rem;color:var(--mut);margin:1.5rem 0 .75rem}.date{color:var(--mut);opacity:.85;margin:0}
+h2{font-size:1.35rem;margin:2.2rem 0 .7rem}
+a{color:var(--blue);text-decoration:none;font-weight:700}
+table{width:100%;border-collapse:collapse;border-block:2px solid var(--ink)}
+th{text-align:left;border-bottom:1px solid var(--ink)}
+th,td{padding:.35rem .4rem;vertical-align:top}
+tr:nth-child(even) td{background:var(--alt)}
+td.tier{background:var(--t);font-weight:700}
+td:first-child{white-space:nowrap}
+td:last-child{width:5.5rem}
+tr.done .x{text-decoration:line-through;color:var(--mut)}
+button{font:inherit;color:var(--blue);background:none;border:1px solid var(--blue);border-radius:3px;padding:.2rem .7rem;cursor:pointer}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+li{margin:.15rem 0}
+@media print{.bar,input{display:none}body{font-size:10pt}tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Undergrad Topics You Should Know for a Master’s Entrance Examination</h1>
+<p class="sub">100 Computer Science Topics, Ranked, with Subtopics and Resources</p>
+<p class="date">December 22, 2026</p>
+</header>
+<div class="bar"><span id="count"></span><button id="clear">Clear all</button><button onclick="saveTex()">Download LaTeX</button><button onclick="print()">Save as PDF</button><button onclick="saveDocx()">Download DOCX</button></div>
+<p><b>Sec.</b> T = theory, P = programming, T/P = either. Resource numbers are clickable. The ranking is an estimate, so check your university’s own syllabus.</p>
+<h2>1&emsp;The ranked list</h2>
+<table><thead><tr><th>Rank</th><th>Topic and what to master</th><th>Sec.</th><th>Resources</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>2&emsp;Study resources</h2>
+<ol id="res"></ol>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+const T=`Asymptotic analysis & recurrences|Big-O, Ω and Θ; ordering growth rates; counting steps in nested and logarithmic loops; best, average and worst case; Master theorem, recursion trees and substitution; space complexity.|T|12 15 13 1
+Programming: arrays, strings & matrices|Largest and second largest, reverse, rotate, remove duplicates, frequency counts; string length, reversal, palindrome check, vowel and word counts, case conversion without library functions; matrix addition, multiplication, transpose and diagonal sums.|P|5 6 4
+Sorting algorithms|Bubble, selection, insertion, merge, quick (partition schemes, pivot choice), heap, counting and radix sort; tracing passes; best, average and worst cost; stability and in-place sorting; the Ω(n log n) lower bound for comparison sorts.|T/P|12 17 16 13
+IPv4 addressing, subnetting & CIDR|Classful vs. classless addressing; prefix length and subnet mask; network and broadcast address and host range; equal-size and VLSM subnetting; supernetting; longest-prefix matching; private address ranges.|T|45 42 43
+CPU scheduling|FCFS, SJF, SRTF, priority (preemptive and non-preemptive), Round Robin and time quantum, multilevel queues; Gantt charts; waiting, turnaround and response time; starvation and aging.|T|37 38 1
+Boolean algebra & Karnaugh maps|Postulates and theorems, De Morgan’s laws, duality, complements; canonical SOP and POS; 3–5 variable K-maps with don’t-cares; prime and essential prime implicants; NAND-only and NOR-only realization.|T|31 32 2
+Programming: loops, numbers & patterns|Prime test and sieve, GCD and LCM, factorial, Fibonacci, Armstrong, perfect and palindrome numbers, digit sum and reversal, base conversion, series sums, pyramids and Floyd’s triangle.|P|5 6 3
+Database normalization|Functional dependencies, Armstrong’s axioms, attribute closure, candidate keys, canonical cover; 1NF, 2NF, 3NF and BCNF; update anomalies; lossless-join and dependency-preserving decomposition.|T|39 40 2
+Programming: recursion|Factorial, Fibonacci, GCD, power, digit sum, string reversal, binary search, Tower of Hanoi, permutations; tracing calls and output; recursion vs. iteration and stack depth.|T/P|4 15 3
+SQL|DDL and DML; constraints; SELECT with WHERE and ORDER BY; GROUP BY and HAVING; inner, outer, natural and self joins; nested and correlated subqueries (IN, EXISTS, ANY, ALL); views; triggers and procedures.|T/P|41 39 40
+Binary trees, BSTs & AVL trees|Properties; array and linked representation; pre-, in-, post- and level-order traversal; rebuilding from two traversals; BST search, insertion, deletion; balance factors and LL, RR, LR, RL rotations; expression trees.|T/P|16 17 12
+Shortest paths|Dijkstra (priority-queue trace; why negative edges break it), Bellman–Ford and negative cycles, Floyd–Warshall tables, shortest paths in DAGs; running times.|T/P|12 17 18 13
+OOP fundamentals|Classes and objects; encapsulation and data hiding; inheritance types, is-a vs. has-a; overloading vs. overriding, run-time binding; abstract classes vs. interfaces; constructors; class hierarchy design in Java.|T/P|10 9 49
+Stacks & expression evaluation|Array and linked implementations, overflow and underflow; infix to postfix and prefix; postfix evaluation; bracket matching; the call stack.|T/P|16 17 12
+Dynamic programming|Optimal substructure and overlapping subproblems; LCS, 0/1 knapsack, matrix-chain multiplication, coin change, edit distance, LIS; memoization vs. tabulation; tracing back the solution.|T/P|12 15 18 7
+Minimum spanning trees|Prim and Kruskal traces; union–find with path compression; cut and cycle properties; uniqueness; running times.|T|12 17 18
+Paging, virtual memory & page replacement|Address translation, page-table size, multilevel tables, TLB and effective access time; demand paging and page-fault cost; FIFO, LRU, Optimal; Belady’s anomaly; thrashing and working sets.|T|37 38 1
+Deadlocks|Coffman conditions; resource-allocation graphs; prevention, avoidance, detection and recovery; Banker’s algorithm; single and multiple instances; wait-for graphs.|T|37 38 1
+Number systems & data representation|Base 2, 8, 10, 16 conversions with fractions; sign-magnitude, 1’s and 2’s complement; binary arithmetic and overflow; BCD, excess-3, Gray code, ASCII; fixed vs. floating point.|T|31 34 2
+Linked lists|Singly, doubly, circular: insertion and deletion, search, reversal (iterative and recursive), loop detection, merging sorted lists; arrays vs. lists; stacks and queues on lists.|T/P|16 17 5
+Graph representation & traversal|Adjacency matrix vs. list; BFS and DFS traces (times, edge types); topological sort; connected and strongly connected components; cycle detection; bipartite test.|T/P|12 17 18 8
+Transport layer: TCP & UDP|Port numbers; segment format; handshake and teardown; stop-and-wait, Go-Back-N, Selective Repeat; flow control; RTT and timeout; slow start, AIMD, fast retransmit and recovery.|T|43 42 44
+Layered architecture: OSI vs. TCP/IP|Function and PDU of each layer; encapsulation; protocols and devices; service models; packet vs. circuit switching; network edge, core, access networks and ISPs.|T|43 44 2
+C fundamentals & output tracing|Data types and ranges; precedence and associativity; side effects of ++ and --; type conversion; integer division and modulus; switch fall-through; break and continue; scope and storage classes; macros.|T/P|3 4 6
+Process synchronization|Race conditions; critical-section requirements; Peterson’s solution; test-and-set; mutexes, semaphores, monitors; producer–consumer, readers–writers, dining philosophers.|T|37 38 1
+Pointers & dynamic memory in C|Address-of and dereference; pointer arithmetic; arrays and strings; pointer to pointer; arrays of pointers; function pointers; call by value vs. reference; malloc, calloc, realloc, free; dangling pointers and leaks.|T/P|4 3 5
+Combinational circuit design|Adders and subtractors; ripple-carry vs. carry-look-ahead; BCD adder; comparators; decoders and priority encoders; MUX and DEMUX; code converters; hazards.|T|31 32 33
+Sequential circuits|Latches vs. flip-flops (SR, JK, D, T); characteristic and excitation tables; race-around, master–slave JK; state diagrams and reduction; synchronous and ripple counters; shift, ring and Johnson counters.|T|31 32 33
+Cache memory & memory hierarchy|Locality; direct, fully and k-way set-associative mapping (tag, index, offset); LRU and FIFO; write-through vs. write-back; hit ratio and average access time; interleaving.|T|34 33 1
+ER & EER modelling|Attribute types; keys; cardinality and participation; weak entities; specialization and generalization; aggregation; mapping to tables.|T|39 40
+Hashing|Hash functions (division, multiplication, mid-square, folding); chaining, linear and quadratic probing, double hashing, rehashing; load factor; insertion traces; static vs. dynamic.|T/P|16 17 12
+Greedy algorithms|Greedy-choice property; activity selection, fractional knapsack, Huffman coding, job sequencing, optimal merge patterns; why greedy fails for 0/1 knapsack.|T|12 15 18
+Propositional & predicate logic|Truth tables; tautology, contradiction, contingency; equivalence laws; CNF and DNF; inference and validity; nested quantifiers and negation; translating English.|T|21 20 19
+Instruction pipelining & parallelism|Speedup, efficiency, throughput; structural, data and control hazards; stalls and forwarding; branch prediction; reservation tables and collision vectors; superscalar and out-of-order; Flynn’s taxonomy.|T|33 34 1
+Transactions & concurrency control|ACID; transaction states; schedules; conflict and view serializability; recoverable, cascadeless, strict schedules; two-phase locking; timestamp ordering; deadlocks.|T|39 40 1
+Heaps & priority queues|Min and max heaps; sift up and down; O(n) build-heap; heapsort; uses in Dijkstra, Huffman and scheduling; binomial and Fibonacci heaps.|T/P|12 17 16
+Divide & conquer|Binary search; merge and quick sort analysis; Strassen; maximum subarray; closest pair; min and max with fewest comparisons; writing and solving recurrences.|T|12 13 15
+Error detection & correction|Single and 2-D parity; Internet checksum; CRC; Hamming distance; Hamming code (build, locate, correct); burst errors.|T|44 42 2
+Memory management|Logical vs. physical addresses and binding; fixed and variable partitions; first, best, worst, next fit; fragmentation and compaction; segmentation; paging vs. segmentation; swapping.|T|37 38 2
+Routing algorithms|Link-state vs. distance-vector; routing tables; count-to-infinity, split horizon, poisoned reverse; hierarchical routing; RIP, OSPF, BGP.|T|43 42 44
+Counting techniques|Sum and product rules; permutations and combinations; objects into boxes; binomial theorem and Pascal’s identity; generalized pigeonhole; inclusion–exclusion (derangements, onto functions).|T|21 20 19
+Sets, relations, functions & posets|Set identities, power sets, products; relation properties and closures; equivalence relations and partitions; partial orders, Hasse diagrams, lattices; injective, surjective, bijective; composition and inverses.|T|21 20
+Regular expressions & finite automata|Alphabets and languages; regular expressions and definitions; DFA, NFA, ε-NFA; Thompson’s construction; subset construction; DFA minimization; tokens, lexemes, patterns.|T|51 52 53
+Context-free grammars & parsing|Derivations and parse trees; ambiguity; left recursion and left factoring; FIRST and FOLLOW; LL(1) tables and conflicts; shift–reduce; LR(0) and SLR items.|T|51 53 2
+Graph theory fundamentals|Handshaking lemma; complete, bipartite, regular graphs; isomorphism; adjacency and incidence matrices; Euler and Hamiltonian paths; planarity and Euler’s formula; chromatic number.|T|21 20 19
+SDLC & process models|Waterfall, incremental, prototyping, spiral and concurrent models; agile (XP, Scrum, feature-driven, lean); choosing a model.|T|47 50 2
+Probability & Bayes’ theorem|Sample spaces; axioms; conditional probability and independence; total probability; Bayes word problems; Chebyshev’s inequality.|T|26 28 20
+AI search strategies|State spaces; BFS, DFS, uniform-cost, depth-limited, iterative deepening; greedy best-first and A*; admissible and consistent heuristics; completeness, optimality, complexity.|T|54 55
+RSA & Diffie–Hellman|Symmetric vs. asymmetric; RSA with small numbers; Diffie–Hellman and man-in-the-middle; elliptic-curve cryptography.|T|46 43 2
+Processes & threads|Process vs. program; states; PCB; context switching; fork and exec; schedulers; user vs. kernel threads; system calls.|T|37 38
+Queues|Linear vs. circular array queues; linked queues; deques; priority queues; uses in BFS, scheduling, buffers.|T/P|16 17
+Relational model & relational algebra|Super, candidate, primary, foreign keys; integrity constraints; selection, projection, union, difference, product, rename; joins; division; writing queries.|T|39 40 1
+Instruction sets & CPU performance|0–3 address instructions; addressing modes; RISC vs. CISC; instruction cycle; CPI, MIPS, execution time, Amdahl’s law.|T|33 34 1
+P, NP & NP-completeness|Deterministic vs. non-deterministic; P and NP; reductions; NP-complete vs. NP-hard; SAT, 3-SAT, clique, vertex cover, Hamiltonian cycle, TSP; decision vs. optimization.|T|12 14 15
+Induction & proof techniques|Weak and strong induction; direct proof, contrapositive, contradiction, cases; well-ordering.|T|20 21 19
+Software testing|Unit, integration, system, acceptance, regression; black-box (equivalence, boundary) vs. white-box (statement, branch, path); cyclomatic complexity; TDD; release testing.|T|47 2
+Signals, channel capacity & network delays|Analog vs. digital, time and frequency domains; Nyquist and Shannon; SNR in dB; bit vs. baud rate; impairments; delay types; throughput; bandwidth–delay product.|T|44 43 42
+Multiple access & LANs|Pure and slotted ALOHA; CSMA, CSMA/CD, CSMA/CA; Ethernet and MAC; ARP; hubs, bridges, switches, routers; Wi-Fi; PPP.|T|43 44 42
+Compiler phases & language processors|Lexical, syntax, semantic analysis, intermediate code, optimization, generation; symbol table; compiler vs. interpreter; assemblers, macro processors, loaders, linkers.|T|51 2
+Adversarial search|Game trees; minimax; alpha–beta pruning; move ordering.|T|55 54
+Java specifics|Constructor overloading and chaining; static and final; access modifiers and packages; checked vs. unchecked exceptions, try/catch/finally, throw/throws; Thread vs. Runnable, states, synchronized.|T/P|11 10 9
+Searching|Linear vs. binary (iterative and recursive); interpolation search; best and worst comparisons; sorted vs. unsorted data.|P|16 17 5
+Backtracking & branch-and-bound|State-space trees; N-Queens, sum of subsets, graph coloring, Hamiltonian cycles; 0/1 knapsack, TSP, job assignment; bounding functions.|T|15 12 18
+Recurrences & generating functions|Modelling counting problems; homogeneous and non-homogeneous recurrences with characteristic roots; generating functions.|T|20 21 19
+Requirements engineering & UML|Stakeholders; functional vs. non-functional; elicitation, validation, feasibility; use-case, class, sequence, activity, state diagrams; context and data-flow models; information system types.|T|47 48
+Computer arithmetic|Booth’s multiplication; restoring and non-restoring division; IEEE 754 encode and decode; overflow; ALU design.|T|34 33 2
+IP datagrams & supporting protocols|IPv4 header and fragmentation; IPv6 header, notation, transition; ICMP (ping, traceroute); NAT; DHCP.|T|43 42 44
+Line coding, modulation & PCM|NRZ-L, NRZ-I, Manchester and differential, AMI, B8ZS, HDB3; ASK, FSK, PSK, QPSK, QAM and constellations; PCM sampling and quantization; delta modulation.|T|44 2
+Matrices, rank & vector spaces|Echelon and canonical forms; rank and nullity; determinants and inverses; consistency; independence, basis, dimension.|T|22 23
+Eigenvalues & eigenvectors|Characteristic equation; diagonalization; Cayley–Hamilton; PCA and SVD.|T|22 23
+Number theory & modular arithmetic|Divisibility and primes; Euclid and extended Euclid; congruences and inverses; Fermat and Euler’s totient; Chinese remainder theorem.|T|20 46 21
+Root finding|Bisection, false position, Newton–Raphson, secant, fixed-point; stopping criteria; convergence and error; programs.|T/P|29
+Interpolation & numerical integration|Newton forward, backward, divided differences; Lagrange; trapezoidal, Simpson 1/3 and 3/8; Romberg and Gauss quadrature.|T/P|29
+Descriptive statistics|Mean, median, mode; variance, standard deviation, coefficient of variation; quartiles; moments, skewness, kurtosis.|T|27 28
+Random variables & distributions|PMF, PDF, CDF; expectation and variance; binomial, Poisson, normal (z-scores); joint, marginal, conditional; moment-generating functions.|T|27 26 28
+Hash functions, MACs & digital signatures|Pre-image and collision resistance, MD5, SHA; MAC and HMAC; RSA and DSA signatures; PKI and X.509; salted password hashing.|T|46 2
+Classical & symmetric-key ciphers|Caesar, Vigenère, Playfair, Hill; DES and AES structure; ECB, CBC, CTR; stream vs. block.|T|46 2
+Calculus|Limits and continuity; successive differentiation, Leibniz; Rolle and mean value theorems; Taylor and Maclaurin; L’Hôpital; maxima and minima; partial derivatives, Euler’s theorem; integrals, Beta and Gamma, areas and volumes of revolution.|T|24
+I/O organization|Programmed vs. interrupt-driven; vectored interrupts, priority, daisy chaining; DMA (burst, cycle stealing); memory-mapped vs. isolated.|T|33 34 36
+The 8086 microprocessor|BIU, EU, instruction queue; registers and flags; segmentation and physical address; pins, ALE, multiplexed bus; bus cycles; addressing modes; interrupts and vector table; real vs. protected mode.|T|36 35
+Software design quality|Coupling and cohesion; modularity; architectures (3-tier, client–server, MVC, SOA); SOLID; Singleton, Factory, Observer, Strategy.|T|49 47
+Structures, unions & files in C|Arrays of, pointers to and nested structures; union size; enums; fopen, fprintf/fscanf, fread/fwrite; command-line arguments.|P|4 5
+Cost estimation & software metrics|LOC and function points; basic and intermediate COCOMO; risk analysis and management; maintenance types.|T|47 2
+Indexing & hashing in a DBMS|Primary vs. secondary, dense vs. sparse, multilevel indices; B+ tree insertion, deletion, splits; static vs. extendible hashing.|T|39 40 17
+Graphics: scan conversion & transformations|DDA, Bresenham, midpoint circle; 2-D and 3-D translation, scaling, rotation, reflection, shear in homogeneous coordinates; composite transforms; parallel and perspective projection.|T|56 57
+Ordinary differential equations|Order and degree; separable, homogeneous, exact, linear and Bernoulli; higher-order constant coefficients; Cauchy–Euler; series solutions.|T|25
+Control unit design|Hardwired vs. microprogrammed; microinstructions, micro-routines, control words; single-bus vs. three-bus datapaths; fetch and execute sequence.|T|33 2
+Numerical linear systems & ODE solvers|Gauss elimination with pivoting, Gauss–Jordan, LU, Jacobi, Gauss–Seidel; least-squares fitting; Euler and Runge–Kutta.|T/P|29 22
+Correlation, regression & hypothesis tests|Pearson and Spearman; regression line and residuals; hypotheses, type I and II errors, significance; z, t, F and chi-square tests.|T|27 28
+Security services & protocols|CIA triad and policy; access matrix, ACLs vs. capabilities, RBAC; authentication; key distribution, Kerberos; SSL/TLS handshake; firewalls and IDS; PGP and S/MIME.|T|46 43 2
+Machine learning within AI|Naive Bayes; decision trees, entropy, information gain (ID3); k-NN; k-means; perceptron and backpropagation; genetic algorithms; overfitting.|T|54 55
+Knowledge representation & reasoning|State-space vs. problem reduction; first-order resolution and unification; constraint satisfaction, forward checking, arc consistency; fuzzy sets; expert systems; Bayesian reasoning.|T|54 55
+OS structure & evolution|Batch, multiprogramming, time-sharing, distributed, real-time; spooling; interrupts; system calls; kernel and layers; bootstrapping; dual mode.|T|38 37
+8086 assembly programming|MOV, arithmetic, logic, shift, rotate; flags; jumps and loops; procedures and stack; string instructions; DOS and BIOS interrupts; short programs.|T/P|35 36
+The 8051 microcontroller|Microprocessor vs. microcontroller; block diagram; register banks, bit-addressable RAM, SFRs, stack; I/O ports; addressing modes; simple programs.|T|36
+DBMS architecture & recovery|Three-schema and data independence; DBMS vs. file systems; failures; log-based recovery (deferred, immediate, undo, redo); checkpoints; shadow paging; distributed storage.|T|39 40
+Graphics: clipping, visibility & curves|Window-to-viewport; Cohen–Sutherland, Liang–Barsky, Sutherland–Hodgman; back-face removal, z-buffer, painter’s algorithm; Bézier and B-spline.|T|56 57
+Disk scheduling & file systems|FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK; contiguous, linked, indexed allocation; free space; RAID levels.|T|37 38
+Laplace, Fourier & Z transforms|Laplace properties and inverses; initial-value problems; Fourier series and transform; convolution; Z-transform basics.|T|25 24
+Queueing theory & Markov chains|Little’s law; M/M/1 utilization, L, Lq, W, Wq; M/M/c; birth–death processes; transition matrices and steady state.|T|30 26`.split('\n').map(s=>s.split('|'));
+const R=`gateoverflow.in/|GATE Overflow: previous questions
+www.geeksforgeeks.org/gate/gate-cs-notes-gq/|GeeksforGeeks GATE CS notes
+www.indiabix.com/c-programming/questions-and-answers/|IndiaBix C questions
+beej.us/guide/bgc/|Beej’s Guide to C
+www.w3resource.com/c-programming-exercises/|w3resource C exercises
+www.hackerrank.com/domains/c|HackerRank C
+cses.fi/problemset/|CSES Problem Set
+cses.fi/book/book.pdf|Competitive Programmer’s Handbook
+math.hws.edu/javanotes/|Eck, Programming Using Java
+docs.oracle.com/javase/tutorial/java/index.html|Oracle Java: the language
+docs.oracle.com/javase/tutorial/essential/index.html|Oracle Java: essential classes
+mitpress.mit.edu/9780262046305/introduction-to-algorithms/|CLRS, Introduction to Algorithms
+ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/|MIT 6.006 Algorithms
+ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/|MIT 6.046J Algorithm design
+jeffe.cs.illinois.edu/teaching/algorithms/|Erickson, Algorithms
+opendatastructures.org/|Open Data Structures
+visualgo.net/en|VisuAlgo animations
+www.shafaetsplanet.com/|Shafaet’s Planet (Bangla)
+ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/|MIT 6.042J Math for CS
+courses.csail.mit.edu/6.042/spring18/mcs.pdf|Mathematics for CS (textbook)
+discrete.openmathbooks.org/|Discrete Mathematics: An Open Introduction
+ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/|MIT 18.06 Linear Algebra
+www.3blue1brown.com/topics/linear-algebra|3Blue1Brown linear algebra
+tutorial.math.lamar.edu/|Paul’s Notes: calculus
+tutorial.math.lamar.edu/Classes/DE/DE.aspx|Paul’s Notes: differential equations
+ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/|MIT 6.041SC Probability
+openstax.org/details/books/introductory-statistics-2e|OpenStax Introductory Statistics
+www.khanacademy.org/math/statistics-probability|Khan Academy statistics
+nm.mathforcollege.com/|Holistic Numerical Methods
+ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/|MIT 6.262 Stochastic Processes
+www.allaboutcircuits.com/textbook/digital/|All About Circuits: digital
+learn.circuitverse.org/|CircuitVerse
+ocw.mit.edu/courses/6-004-computation-structures-spring-2017/|MIT 6.004 Computation Structures
+csapp.cs.cmu.edu/|Computer Systems: A Programmer’s Perspective
+www.tutorialspoint.com/assembly_programming/index.htm|Tutorialspoint assembly
+www.tutorialspoint.com/microprocessor/index.htm|Tutorialspoint microprocessor
+pages.cs.wisc.edu/~remzi/OSTEP/|Operating Systems: Three Easy Pieces
+www.os-book.com/OS10/index.html|Operating System Concepts
+www.db-book.com/|Database System Concepts
+15445.courses.cs.cmu.edu/|CMU 15-445 Databases
+sqlzoo.net/|SQLZoo
+gaia.cs.umass.edu/kurose_ross/interactive/|Kurose & Ross interactive problems
+gaia.cs.umass.edu/kurose_ross/index.php|Kurose & Ross, Computer Networking
+book.systemsapproach.org/|Computer Networks: A Systems Approach
+subnettingpractice.com/|Subnetting Practice
+www.cryptography-textbook.com/|Understanding Cryptography
+software-engineering-book.com/|Sommerville, Software Engineering
+www.uml-diagrams.org/|uml-diagrams.org
+refactoring.guru/design-patterns|Refactoring.Guru patterns
+scrumguides.org/scrum-guide.html|The Scrum Guide
+web.stanford.edu/class/cs143/|Stanford CS143 Compilers
+ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/|MIT 18.404J Theory of Computation
+www.jflap.org/|JFLAP
+aima.cs.berkeley.edu/|AI: A Modern Approach
+inst.eecs.berkeley.edu/~cs188/textbook/|Berkeley CS188 textbook
+www.tutorialspoint.com/computer_graphics/index.htm|Tutorialspoint graphics
+ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/|MIT 6.837 Graphics`.split('\n').map(s=>{const[u,n]=s.split('|');return['https://'+u,n]});
+const TIERS={0:['a','Tier 1: very high likelihood (ranks 1–20)'],20:['b','Tier 2: high likelihood (ranks 21–45)'],45:['c','Tier 3: moderate likelihood (ranks 46–75)'],75:['d','Tier 4: lower but plausible (ranks 76–100)']};
+const $=id=>document.getElementById(id),KEY='masters-checklist-v2';
+let done=new Set();
+try{const s=localStorage.getItem(KEY);if(s)done=new Set(JSON.parse(s))}catch(e){}
+$('rows').innerHTML=T.map(([t,d,s,r],i)=>(TIERS[i]?`<tr><td colspan="4" class="tier" style="--t:var(--${TIERS[i][0]})">${TIERS[i][1]}</td></tr>`:'')+`<tr data-i="${i}"><td><label><input type="checkbox"> ${i+1}</label></td><td class="x"><b>${t}.</b> ${d.replace(/~(.*?)~/g,'<s>$1</s>')}</td><td>${s}</td><td>${r.split(' ').map(n=>`<a href="${R[n-1][0]}" title="${R[n-1][1]}">${n}</a>`).join(', ')}</td></tr>`).join('');
+$('res').innerHTML=R.map(([u,n])=>`<li><a href="${u}">${n}</a></li>`).join('');
+const paint=()=>{
+  document.querySelectorAll('tr[data-i]').forEach(tr=>{const on=done.has(+tr.dataset.i);tr.className=on?'done':'';tr.querySelector('input').checked=on});
+  $('count').textContent=done.size+' of 100 done';
+  try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}
+};
+$('rows').onchange=e=>{const i=+e.target.closest('tr').dataset.i;e.target.checked?done.add(i):done.delete(i);paint()};
+$('clear').onclick=()=>{if(confirm('Clear every tick?')){done.clear();paint()}};
+paint();
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function saveTex(){
+  const M={'Ω':'$\\Omega$','Θ':'$\\Theta$','ε':'$\\varepsilon$'};
+  const esc=s=>s.replace(/[&%#_$]/g,'\\$&').replace(/[ΩΘε]/g,c=>M[c]).replace(/--/g,'-{}-');
+  const tex=s=>esc(s).replace(/~(.*?)~/g,'\\sout{$1}');
+  let o=String.raw`\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,booktabs,array,hyperref}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\definecolor{a}{HTML}{F4D3CC}\definecolor{b}{HTML}{FAE3BF}\definecolor{c}{HTML}{DCEAD6}\definecolor{d}{HTML}{DCE5F1}
+\begin{document}
+{\raggedright\Huge Undergrad Topics You Should Know for a Master's Examination\par\bigskip
+\large\itshape 100 Computer Science Topics, Ranked, with Subtopics and Resources\par\medskip
+\normalsize December 22, 2026\par}
+\section{The ranked list}
+\small
+\begin{longtable}{@{}p{0.9cm}>{\raggedright\arraybackslash}p{12.2cm}p{0.8cm}>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule Rank & Topic and what to master & Sec. & Resources\\ \midrule \endhead
+`;
+  T.forEach(([t,d,s,r],i)=>{
+    if(TIERS[i])o+=`\\rowcolor{${TIERS[i][0]}}\\multicolumn{4}{@{}l@{}}{\\textbf{${TIERS[i][1]}}}\\\\\n`;
+    let x=`\\textbf{${esc(t)}.} ${tex(d)}`;
+    if(done.has(i))x=`\\sout{\\textbf{${esc(t)}.} ${esc(d.replace(/~/g,''))}}`;
+    o+=`${i+1} & ${x} & ${s} & ${r.split(' ').map(n=>`\\href{${R[n-1][0].replace('~','\\string~')}}{${n}}`).join(', ')}\\\\\n`;
+  });
+  o+='\\bottomrule\n\\end{longtable}\n\\section{Study resources}\n\\begin{enumerate}\n'+R.map(([u,n])=>`\\item \\href{${u.replace('~','\\string~')}}{${esc(n)}}`).join('\n')+'\n\\end{enumerate}\n\\end{document}\n';
+  download(new Blob([o],{type:'text/plain'}),'masters-checklist.tex');
+}
+async function saveDocx(){
+  if(!window.docx)return alert('The DOCX library did not load. Connect to the internet and reload.');
+  const D=docx,para=c=>new D.Paragraph({children:c}),txt=(text,o)=>new D.TextRun({text,...o});
+  const link=(text,u)=>new D.ExternalHyperlink({link:u,children:[txt(text,{style:'Hyperlink'})]});
+  const cell=(c,w,o)=>new D.TableCell({children:[para(c)],width:{size:w,type:'dxa'},...o});
+  const rows=[new D.TableRow({tableHeader:true,children:['Rank','Topic and what to master','Sec.','Resources'].map((h,i)=>cell([txt(h,{bold:true})],[700,6700,700,1500][i]))})];
+  T.forEach(([t,d,s,r],i)=>{
+    if(TIERS[i])rows.push(new D.TableRow({children:[cell([txt(TIERS[i][1],{bold:true})],9600,{columnSpan:4,shading:{fill:{a:'F4D3CC',b:'FAE3BF',c:'DCEAD6',d:'DCE5F1'}[TIERS[i][0]]}})]}));
+    const strike=done.has(i);
+    const body=(' '+d).split('~').map((p,j)=>txt(p,{strike:strike||j%2==1}));
+    rows.push(new D.TableRow({children:[
+      cell([txt((strike?'☒ ':'☐ ')+(i+1))],700),
+      cell([txt(t+'.',{bold:true,strike}),...body],6700),
+      cell([txt(s)],700),
+      cell(r.split(' ').flatMap(n=>[link(n,R[n-1][0]),txt(' ')]),1500)]}));
+  });
+  const h=(text,level)=>new D.Paragraph({text,heading:level});
+  const doc=new D.Document({sections:[{properties:{page:{margin:{left:850,right:850}}},children:[
+    h('Undergrad Topics You Should Know for a Master’s Examination',D.HeadingLevel.TITLE),
+    para([txt('100 Computer Science Topics, Ranked, with Subtopics and Resources',{italics:true,size:28})]),
+    para([txt('December 22, 2026',{italics:true,color:'777777'})]),
+    h('The ranked list',D.HeadingLevel.HEADING_1),
+    new D.Table({rows,columnWidths:[700,6700,700,1500]}),
+    h('Study resources',D.HeadingLevel.HEADING_1),
+    ...R.map(([u,n],i)=>para([txt(i+1+'. '),link(n,u)]))]}]});
+  download(await D.Packer.toBlob(doc),'masters-checklist.docx');
+}
+</script>
+</body>
+</html>
